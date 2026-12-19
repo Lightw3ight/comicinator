@@ -19,6 +19,7 @@ const ZIP_METHODS = [
     'writeXml',
     'readImages',
     'importBook',
+    'convertRarToZip',
 ];
 
 const USER_BOOK_METHODS = ['selectById', 'selectAll', 'setBookState'];

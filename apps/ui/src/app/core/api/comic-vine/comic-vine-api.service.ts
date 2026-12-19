@@ -90,10 +90,10 @@ export class ComicVineService {
         return this.mapBookResult(response.results);
     }
 
-    public async searchVolumes(name: string) {
+    public async searchVolumes(name: string, skipIdCheck = false) {
         const id = Number(name);
 
-        if (!isNaN(id)) {
+        if (!skipIdCheck && !isNaN(id)) {
             const volume = await this.getVolume(id);
 
             if (volume) {
@@ -177,6 +177,9 @@ export class ComicVineService {
         const response = await firstValueFrom(
             this.http.get<ApiResponseDto<VolumeResultDto>>(url),
         );
+        if (response.error !== 'OK') {
+            return null;
+        }
         return this.mapVolumeResult(response.results);
     }
 

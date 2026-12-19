@@ -61,9 +61,10 @@ export class BookSearchResultsComponent {
         number: string;
         volume: string;
         filePath: string;
+        skipIdCheck?: boolean;
     }>(MAT_DIALOG_DATA);
     protected results = signal<MatTableDataSource<BookListItem>>(
-        new MatTableDataSource<BookListItem>([])
+        new MatTableDataSource<BookListItem>([]),
     );
 
     protected loading = signal(true);
@@ -93,24 +94,36 @@ export class BookSearchResultsComponent {
 
     protected async customSearch() {
         const { series, fileName } = parseFileDetails(
-            this.searchParams.filePath
+            this.searchParams.filePath,
         );
 
         const ref = this.dialog.open<CustomSearchComponent, string, string>(
             CustomSearchComponent,
-            { data: series ?? fileName, minWidth: 500 }
+            { data: series ?? fileName, minWidth: 500 },
         );
         const result = await firstValueFrom(ref.afterClosed());
 
         if (result) {
             this.clearSelection();
-            await this.search(result);
+            await this.search(result, true);
         }
     }
 
     protected async openIssuesDialog() {
+        let issueNumber = this.parseIssueNumber(this.searchParams.number);
+
+        if (
+            issueNumber != null &&
+            issueNumber > this.selectedItem()!.issueCount
+        ) {
+            issueNumber = undefined;
+        }
+
         const ref = this.dialog.open(SelectIssueComponent, {
-            data: { volume: this.selectedItem()!.id },
+            data: {
+                volume: this.selectedItem()!.id,
+                issueNumber: issueNumber,
+            },
             minWidth: 750,
         });
 
@@ -119,6 +132,16 @@ export class BookSearchResultsComponent {
         if (issue) {
             this.dialogRef.close({ issue, volume: this.selectedItem() });
         }
+    }
+
+    private parseIssueNumber(
+        issueNumber: string | undefined,
+    ): number | undefined {
+        if (!issueNumber) {
+            return undefined;
+        }
+        const num = parseInt(issueNumber, 10);
+        return isNaN(num) ? undefined : num;
     }
 
     private clearSelection() {
@@ -138,14 +161,19 @@ export class BookSearchResultsComponent {
         this.selectedItem.set(item);
         this.selectedIssue.set(undefined);
         const message = () => `Failed searching for book id ${item.id}, retry?`;
+        const offset = this.getIssueOffset(
+            this.searchParams.number,
+            item.issueCount,
+        );
         const response = await this.messagingService.runWithRetry(
             () =>
                 this.comicVineService.searchBooks(
                     undefined,
                     item.id,
-                    undefined
+                    undefined,
+                    offset,
                 ),
-            message
+            message,
         );
 
         if (response == null) {
@@ -157,10 +185,19 @@ export class BookSearchResultsComponent {
                 response.results.find(
                     (i) =>
                         Number(i.issueNumber) ===
-                        Number(this.searchParams.number)
+                        Number(this.searchParams.number),
                 ) ?? response.results[0];
             this.selectedIssue.set(issue);
         }
+    }
+
+    private getIssueOffset(issueNumber: string, issueCount: number): number {
+        const num = parseInt(issueNumber, 10);
+        if (isNaN(num) || num <= 0 || num > issueCount) {
+            return 0;
+        }
+
+        return Math.floor((num - 1) / 100) * 100;
     }
 
     protected async selectCurrent() {
@@ -173,7 +210,7 @@ export class BookSearchResultsComponent {
                 `Failed to load book info for ${selection.name}, Retry?`;
             const apiResult = await this.messagingService.runWithRetry(
                 () => this.comicVineService.getBook(selection.id),
-                message
+                message,
             );
 
             if (apiResult) {
@@ -187,14 +224,18 @@ export class BookSearchResultsComponent {
         }
     }
 
-    private async search(search: string) {
+    private async search(search: string, skipIdCheck?: boolean) {
         this.loading.set(true);
         this.activeSearchValue.set(search);
         const message = () =>
             `Failed to load search results for ${search}, Retry?`;
         const results = await this.messagingService.runWithRetry(
-            () => this.comicVineService.searchVolumes(search),
-            message
+            () =>
+                this.comicVineService.searchVolumes(
+                    search,
+                    skipIdCheck ?? this.searchParams.skipIdCheck,
+                ),
+            message,
         );
 
         if (results == null) {
@@ -218,7 +259,7 @@ export class BookSearchResultsComponent {
 
         if (this.searchParams.number && !isNaN(+this.searchParams.number)) {
             const countMatches = matches.filter(
-                (o) => +this.searchParams.number <= o.issueCount
+                (o) => +this.searchParams.number <= o.issueCount,
             );
             matches = countMatches.length ? countMatches : matches;
         }
@@ -226,21 +267,21 @@ export class BookSearchResultsComponent {
         let nameMatches = matches.filter(
             (o) =>
                 o.data.name.toLocaleLowerCase() ===
-                this.searchParams.series.toLocaleLowerCase()
+                this.searchParams.series.toLocaleLowerCase(),
         );
 
         if (nameMatches.length === 0) {
             nameMatches = matches.filter((o) =>
                 o.data.name
                     .toLocaleLowerCase()
-                    .includes(this.searchParams.series.toLocaleLowerCase())
+                    .includes(this.searchParams.series.toLocaleLowerCase()),
             );
         }
 
         matches = nameMatches.length ? nameMatches : matches;
 
         const volumeMatches = matches.filter(
-            (o) => o.data.startYear === this.searchParams.volume
+            (o) => o.data.startYear === this.searchParams.volume,
         );
 
         matches = volumeMatches.length ? volumeMatches : matches;

@@ -11,7 +11,7 @@
         <div>
             <div class="search-result__preview-image">
                 @if (selectedItem(); as issue) {
-                    <img [attr.src]="issue.image.smallUrl" />
+                    <img [attr.src]="issue.image.smallUrl" alt="" />
                 }
             </div>
         </div>
@@ -53,37 +53,37 @@
             @if (loading()) {
                 <mat-progress-bar mode="indeterminate"></mat-progress-bar>
             }
-
-            @if (showLoadMore()) {
-                <button
-                    mat-button
-                    type="button"
-                    [disabled]="completingSelection()"
-                    (click)="loadMore()"
-                >
-                    More
-                </button>
-            }
         </div>
     </div>
 </mat-dialog-content>
-<mat-dialog-actions>
-    <button
-        mat-button
-        type="button"
-        mat-dialog-close
-        [disabled]="completingSelection()"
+<mat-dialog-actions class="select_issue__footer">
+    <mat-paginator
+        [length]="totalResultCount()"
+        [pageSize]="100"
+        showFirstLastButtons
+        hidePageSize
+        (page)="handlePageEvent($event)"
+        aria-label="Select page"
     >
-        Cancel
-    </button>
+    </mat-paginator>
+    <div>
+        <button
+            mat-button
+            type="button"
+            mat-dialog-close
+            [disabled]="completingSelection()"
+        >
+            Cancel
+        </button>
 
-    <button
-        mat-button
-        type="submit"
-        cdkFocusInitial
-        (click)="selectCurrent()"
-        [disabled]="selectedItem() == null || completingSelection()"
-    >
-        Select
-    </button>
+        <button
+            mat-button
+            type="submit"
+            cdkFocusInitial
+            (click)="selectCurrent()"
+            [disabled]="selectedItem() == null || completingSelection()"
+        >
+            Select
+        </button>
+    </div>
 </mat-dialog-actions>

@@ -29,6 +29,10 @@ export class FileSystemService {
         return await this.electron.fsMoveFile(source, destination);
     }
 
+    public async convertRarToZip(filePath: string): Promise<string> {
+        return await this.electron.zipConvertRarToZip(filePath);
+    }
+
     public showItemInFolder(filePath: string) {
         this.electron.fsShowItemInFolder(filePath);
     }

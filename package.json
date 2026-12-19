@@ -1,6 +1,6 @@
 {
     "name": "comicinator",
-    "version": "0.9.0",
+    "version": "1.0.4",
     "description": "Comic book reader and organizer",
     "author": "Kris Mackintosh",
     "license": "MIT",
@@ -25,6 +25,7 @@
         "fast-xml-parser": "^5.2.2",
         "file-type": "^21.0.0",
         "mv": "^2.1.1",
+        "node-unrar-js": "^2.0.2",
         "ramda": "^0.30.1",
         "rxjs": "~7.8.0",
         "sequelize": "^6.37.7",

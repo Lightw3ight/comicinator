@@ -19,7 +19,7 @@ import {
 } from '@angular/material/dialog';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, skip } from 'rxjs';
 import { BookSearchResultsComponent } from '../books/book-form/book-search-results/book-search-results.component';
 import { BookResult } from '../core/api/comic-vine/models/book-result.interface';
 import { VolumeResult } from '../core/api/comic-vine/models/volume-result.interface';
@@ -171,6 +171,7 @@ export class ImportBooksComponent {
                         number: item.issueNumber,
                         volume: item.year,
                         filePath: item.filePath,
+                        skipIdCheck: true,
                     },
                     minWidth: 900,
                     minHeight: 200,

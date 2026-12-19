@@ -1,4 +1,3 @@
-
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import {
     NonNullableFormBuilder,
@@ -52,26 +51,26 @@ import { ProgressTakeoverComponent } from '../../shared/progress-takeover/progre
     templateUrl: 'book-form.component.html',
     styleUrl: 'book-form.component.scss',
     imports: [
-    MatDialogTitle,
-    MatDialogContent,
-    MatDialogActions,
-    MatDialogClose,
-    MatButtonModule,
-    ReactiveFormsModule,
-    MatDatepickerModule,
-    MatInputModule,
-    MatRadioModule,
-    MatTabsModule,
-    MatFormFieldModule,
-    MatSelectModule,
-    CharacterSelectorComponent,
-    TeamSelectorComponent,
-    MatCheckboxModule,
-    ProgressTakeoverComponent,
-    LocationSelectorComponent,
-    CdkDrag,
-    CdkDragHandle
-],
+        MatDialogTitle,
+        MatDialogContent,
+        MatDialogActions,
+        MatDialogClose,
+        MatButtonModule,
+        ReactiveFormsModule,
+        MatDatepickerModule,
+        MatInputModule,
+        MatRadioModule,
+        MatTabsModule,
+        MatFormFieldModule,
+        MatSelectModule,
+        CharacterSelectorComponent,
+        TeamSelectorComponent,
+        MatCheckboxModule,
+        ProgressTakeoverComponent,
+        LocationSelectorComponent,
+        CdkDrag,
+        CdkDragHandle,
+    ],
 })
 export class BookFormComponent implements OnInit {
     private dialog = inject(MatDialog);
@@ -210,7 +209,7 @@ export class BookFormComponent implements OnInit {
                 issue.volume!.id,
             );
 
-            await this.processApiResult(issue, volume);
+            await this.processApiResult(issue, volume!);
         }
     }
 

@@ -56,6 +56,28 @@ export class ImportProgressComponent implements OnInit {
                 break;
             }
 
+            if (item.filePath.toLocaleLowerCase().endsWith('.cbr')) {
+                this.progressText.set(
+                    `Converting ${item.name} from RAR to ZIP format`,
+                );
+                try {
+                    item.filePath = await this.fileSystem.convertRarToZip(
+                        item.filePath,
+                    );
+                    item.outputPath = item.outputPath.replace(
+                        /\.cbr$/i,
+                        '.cbz',
+                    );
+                } catch (err: any) {
+                    errors.push({
+                        filePath: item.filePath,
+                        error: err.toString(),
+                    });
+                    this.completionCount.update((val) => val + 1);
+                    continue;
+                }
+            }
+
             this.progressText.set(`Moving ${item.name} to destination`);
             try {
                 const destinationExists = await this.fileSystem.exists(

@@ -3,6 +3,7 @@ import { importBook } from './import-book';
 import { readImages } from './read-images';
 import { readXml } from './read-xml';
 import { writeXml } from './write-xml';
+import { convertRarToZip } from './convert-rar-to-zip';
 
 export function getZipHandlers(thumbPath: string) {
     return {
@@ -37,6 +38,7 @@ export function getZipHandlers(thumbPath: string) {
         readXml,
         writeXml,
         readImages,
+        convertRarToZip,
 
         async readData(
             zipPath: string,

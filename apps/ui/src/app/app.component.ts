@@ -29,9 +29,10 @@ export class AppComponent {
         const files = Array.from(event.dataTransfer?.files ?? []);
         const paths = this.electron.getFilePaths(files);
 
-        const comics = paths.filter((path) =>
-            path.toLocaleLowerCase().endsWith('.cbz')
-        );
+        const comics = paths.filter((path) => {
+            const lowerPath = path.toLocaleLowerCase();
+            return lowerPath.endsWith('.cbr') || lowerPath.endsWith('.cbz');
+        });
 
         if (comics.length) {
             this.dialog.open(ImportBooksComponent, {
