@@ -110,7 +110,7 @@ export class BookViewerComponent implements OnDestroy, OnInit {
     }
 
     protected async setAsFrontCover() {
-        const confirmed = await this.messagingService.confirm(
+        const [confirmed] = await this.messagingService.confirm(
             'Set as front cover?',
             'Are you sure you want to set the current page as the front cover?',
         );

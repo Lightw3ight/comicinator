@@ -8,9 +8,22 @@
 </h2>
 <mat-dialog-content>
     <mat-form-field subscriptSizing="dynamic">
-        <mat-label>Search for</mat-label>
-        <input matInput [(ngModel)]="searchValue" />
-    </mat-form-field>
+        <mat-label>{{ inputLabel() }}</mat-label>
+        <input
+            matInput
+            [(ngModel)]="searchValue"
+            [type]="searchInputType()"
+        /> </mat-form-field
+    ><br />
+
+    <label id="example-radio-group-label">Search by:</label>
+    <mat-radio-group
+        [value]="searchType()"
+        (change)="searchType.set($event.value)"
+    >
+        <mat-radio-button value="text">Name</mat-radio-button>
+        <mat-radio-button value="id">Id</mat-radio-button>
+    </mat-radio-group>
 </mat-dialog-content>
 
 <mat-dialog-actions>
@@ -20,8 +33,8 @@
         mat-button
         type="button"
         cdkFocusInitial
-        [mat-dialog-close]="searchValue()"
-        [disabled]="searchValue() == null || searchValue() == ''"
+        [mat-dialog-close]="returnValue()"
+        [disabled]="returnValue() == null || returnValue() === ''"
     >
         Search
     </button>

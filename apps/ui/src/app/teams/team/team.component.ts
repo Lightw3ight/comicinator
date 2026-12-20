@@ -75,7 +75,7 @@ export class TeamComponent {
     protected async deleteTeam() {
         const team = this.team();
         if (team) {
-            const confirmDelete = await this.messagingService.confirm(
+            const [confirmDelete] = await this.messagingService.confirm(
                 'Delete team',
                 `Are you sure you want to delete the team ${team.name}`,
             );

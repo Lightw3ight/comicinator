@@ -62,7 +62,7 @@ export class LocationComponent {
     protected async deleteLocation() {
         const location = this.location();
         if (location) {
-            const confirmDelete = await this.messagingService.confirm(
+            const [confirmDelete] = await this.messagingService.confirm(
                 'Delete location',
                 `Are you sure you want to delete the location ${location.name}`,
             );

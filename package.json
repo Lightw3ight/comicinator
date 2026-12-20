@@ -1,11 +1,12 @@
 {
     "name": "comicinator",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "Comic book reader and organizer",
     "author": "Kris Mackintosh",
     "license": "MIT",
     "scripts": {
         "start": "nx run comicinator-main:serve",
+        "build": "nx run comicinator-main:build",
         "make": "nx run comicinator-main:make"
     },
     "main": "dist/app/index.js",

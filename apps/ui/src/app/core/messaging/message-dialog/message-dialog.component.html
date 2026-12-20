@@ -1,14 +1,35 @@
 <h2 mat-dialog-title>{{ options.title }}</h2>
 <mat-dialog-content>
     <p>{{ options.message }}</p>
+    @if (options.showApplyToAllCheckbox) {
+        <mat-checkbox
+            [checked]="applyToAll()"
+            (change)="applyToAll.set($event.checked)"
+        >
+            Apply to all
+        </mat-checkbox>
+    }
 </mat-dialog-content>
 <mat-dialog-actions>
     @if (!options.hideRejectButton) {
-        <button mat-button type="button" [mat-dialog-close]="false">
-            {{ options.rejectButtonText ?? "No" }}
+        <button
+            mat-button
+            type="button"
+            [mat-dialog-close]="
+                options.showApplyToAllCheckbox ? [false, applyToAll()] : false
+            "
+        >
+            {{ options.rejectButtonText ?? 'No' }}
         </button>
     }
-    <button mat-button type="submit" [mat-dialog-close]="true" cdkFocusInitial>
-        {{ options.confirmButtonText ?? "Yes" }}
+    <button
+        mat-button
+        type="submit"
+        [mat-dialog-close]="
+            options.showApplyToAllCheckbox ? [true, applyToAll()] : true
+        "
+        cdkFocusInitial
+    >
+        {{ options.confirmButtonText ?? 'Yes' }}
     </button>
 </mat-dialog-actions>

@@ -84,7 +84,7 @@ export class LibrariesComponent {
     }
 
     protected async deleteLibrary(lib: Library) {
-        const confirmed = await this.messagingService.confirm(
+        const [confirmed] = await this.messagingService.confirm(
             'Remove library?',
             `Are you sure you want to delete the library ${lib.name}?`,
         );

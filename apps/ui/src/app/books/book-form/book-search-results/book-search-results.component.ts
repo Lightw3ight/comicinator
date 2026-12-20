@@ -97,13 +97,14 @@ export class BookSearchResultsComponent {
             this.searchParams.filePath,
         );
 
-        const ref = this.dialog.open<CustomSearchComponent, string, string>(
+        const ref = this.dialog.open<
             CustomSearchComponent,
-            { data: series ?? fileName, minWidth: 500 },
-        );
+            string,
+            string | number
+        >(CustomSearchComponent, { data: series ?? fileName, minWidth: 500 });
         const result = await firstValueFrom(ref.afterClosed());
 
-        if (result) {
+        if (result != null && result !== '') {
             this.clearSelection();
             await this.search(result, true);
         }
@@ -224,16 +225,20 @@ export class BookSearchResultsComponent {
         }
     }
 
-    private async search(search: string, skipIdCheck?: boolean) {
+    private async search(search: string | number, skipIdCheck?: boolean) {
         this.loading.set(true);
-        this.activeSearchValue.set(search);
+        this.activeSearchValue.set(search.toString());
         const message = () =>
             `Failed to load search results for ${search}, Retry?`;
+        skipIdCheck =
+            typeof search === 'number'
+                ? false
+                : (skipIdCheck ?? this.searchParams.skipIdCheck);
         const results = await this.messagingService.runWithRetry(
             () =>
                 this.comicVineService.searchVolumes(
-                    search,
-                    skipIdCheck ?? this.searchParams.skipIdCheck,
+                    search.toString(),
+                    skipIdCheck,
                 ),
             message,
         );

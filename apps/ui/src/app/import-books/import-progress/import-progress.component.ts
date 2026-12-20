@@ -51,6 +51,8 @@ export class ImportProgressComponent implements OnInit {
     async begin() {
         const errors: ErrorResult[] = [];
 
+        let overwriteAll = false;
+
         for (const item of this.importItems) {
             if (this.cancelled()) {
                 break;
@@ -85,10 +87,18 @@ export class ImportProgressComponent implements OnInit {
                 );
 
                 if (destinationExists) {
-                    const overwrite = await this.messagingService.confirm(
-                        'Overwrite existing book',
-                        `The file ${item.outputPath} already exists, do you want to overwrite it?`,
-                    );
+                    let overwrite = overwriteAll;
+
+                    if (!overwriteAll) {
+                        const [overwriteCheck, all] =
+                            await this.messagingService.confirm(
+                                'Overwrite existing book',
+                                `The file ${item.outputPath} already exists, do you want to overwrite it?`,
+                                true,
+                            );
+                        overwrite = overwriteCheck;
+                        overwriteAll = all;
+                    }
 
                     if (!overwrite) {
                         errors.push({

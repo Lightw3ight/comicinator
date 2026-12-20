@@ -68,7 +68,7 @@ export class CharacterComponent {
     protected async deleteCharacter() {
         const character = this.character();
         if (character) {
-            const confirmDelete = await this.messagingService.confirm(
+            const [confirmDelete] = await this.messagingService.confirm(
                 'Delete character',
                 `Are you sure you want to delete the character ${character.name}`,
             );

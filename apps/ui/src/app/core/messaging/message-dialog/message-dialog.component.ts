@@ -1,5 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckbox } from '@angular/material/checkbox';
 import {
     MAT_DIALOG_DATA,
     MatDialogActions,
@@ -18,8 +19,10 @@ import { MessageDialogOptions } from '../message-dialog-options.interface';
         MatDialogActions,
         MatDialogClose,
         MatButtonModule,
+        MatCheckbox,
     ],
 })
 export class MessageDialogComponent {
     protected options = inject<MessageDialogOptions>(MAT_DIALOG_DATA);
+    protected applyToAll = signal(false);
 }

@@ -4,4 +4,5 @@ export interface MessageDialogOptions {
     confirmButtonText?: string;
     rejectButtonText?: string;
     hideRejectButton?: boolean;
+    showApplyToAllCheckbox?: boolean;
 }
