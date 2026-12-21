@@ -8,6 +8,8 @@ import { TeamComponent } from './teams/team/team.component';
 import { GroupComponent } from './books/group/group.component';
 import { LocationsComponent } from './locations/locations.component';
 import { LocationComponent } from './locations/location/location.component';
+import { StoryArcsComponent } from './story-arcs/story-arcs.component';
+import { StoryArcComponent } from './story-arcs/story-arc/story-arc.component';
 
 export const routes: Routes = [
     {
@@ -54,6 +56,14 @@ export const routes: Routes = [
     {
         path: 'locations/:id',
         component: LocationComponent,
+    },
+    {
+        path: 'story-arcs',
+        component: StoryArcsComponent,
+    },
+    {
+        path: 'story-arcs/:id',
+        component: StoryArcComponent,
     },
     {
         path: 'libraries',

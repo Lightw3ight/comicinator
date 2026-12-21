@@ -9,6 +9,11 @@
     margin: 16px;
 
     box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.2s ease-in-out;
+
+    &.book-item--dim-read {
+        opacity: 0.2;
+    }
 
     &:hover {
         cbx-thumb-actions {

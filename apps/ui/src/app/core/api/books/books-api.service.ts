@@ -147,6 +147,22 @@ export class BooksApiService {
         return await this.electron.run<Book[]>('bookSelectByTeam', teamId);
     }
 
+    public async selectByStoryArc(storyArcId: number): Promise<Book[]> {
+        return await this.electron.run<Book[]>(
+            'bookSelectByStoryArc',
+            storyArcId,
+        );
+    }
+
+    public async selectSeriesByPublisher(
+        publisherId: number,
+    ): Promise<string[]> {
+        return await this.electron.run<string[]>(
+            'bookSelectSeriesByPublisher',
+            publisherId,
+        );
+    }
+
     public async selectByLocation(locationId: number): Promise<number[]> {
         const results = await this.electron.run<{ bookId: number }[]>(
             'bookSelectByLocation',

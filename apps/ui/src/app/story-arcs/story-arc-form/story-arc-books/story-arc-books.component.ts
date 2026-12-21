@@ -1,0 +1,248 @@
+import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import {
+    Component,
+    effect,
+    inject,
+    input,
+    model,
+    OnInit,
+    signal,
+} from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import {
+    MatAutocompleteModule,
+    MatAutocompleteSelectedEvent,
+} from '@angular/material/autocomplete';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MatSelectModule } from '@angular/material/select';
+import { BooksApiService } from '../../../core/api/books/books-api.service';
+import { Book } from '../../../core/models/book.interface';
+import { MessagingService } from '../../../core/messaging/messaging.service';
+
+@Component({
+    selector: 'cbx-story-arc-books',
+    templateUrl: 'story-arc-books.component.html',
+    styleUrl: 'story-arc-books.component.scss',
+    imports: [
+        CdkDropList,
+        CdkDrag,
+        MatButtonModule,
+        MatIcon,
+        MatAutocompleteModule,
+        MatInputModule,
+        MatFormFieldModule,
+        ReactiveFormsModule,
+        MatSelectModule,
+    ],
+})
+export class StoryArcBooksComponent implements OnInit {
+    private booksApi = inject(BooksApiService);
+    private messaging = inject(MessagingService);
+
+    public storyArcId = input<number>();
+    public publisherId = input<number>();
+    public bookIds = model.required<number[]>();
+
+    protected books = signal<Book[]>([]);
+    protected seriesOptions = signal<string[]>([]);
+    protected volumeOptions = signal<Array<number | string>>([]);
+    protected issueOptions = signal<Book[]>([]);
+    protected selectedSeries = signal<string | undefined>(undefined);
+    protected selectedVolume = signal<number | string | undefined>(undefined);
+    protected selectedIssue = signal<Book | undefined>(undefined);
+    protected seriesControl = new FormControl<string>('');
+    protected seriesFilter = signal('');
+    protected filteredSeriesOptions = signal<string[]>([]);
+    private previousPublisherId: number | undefined;
+
+    constructor() {
+        this.seriesControl.valueChanges.subscribe((value) => {
+            const filter = (value ?? '').trim().toLocaleLowerCase();
+            this.seriesFilter.set(filter);
+            this.filteredSeriesOptions.set(
+                this.seriesOptions().filter((series) =>
+                    series.toLocaleLowerCase().includes(filter),
+                ),
+            );
+
+            if (this.selectedSeries() !== value) {
+                this.selectedSeries.set(undefined);
+                this.selectedVolume.set(undefined);
+                this.selectedIssue.set(undefined);
+                this.volumeOptions.set([]);
+                this.issueOptions.set([]);
+            }
+        });
+
+        effect(() => {
+            const publisherId = this.publisherId();
+            if (this.previousPublisherId === undefined) {
+                this.previousPublisherId = publisherId;
+                void this.loadSeries(publisherId);
+                return;
+            }
+
+            if (this.previousPublisherId !== publisherId) {
+                this.previousPublisherId = publisherId;
+                this.books.set([]);
+                this.bookIds.set([]);
+                this.selectedSeries.set(undefined);
+                this.selectedVolume.set(undefined);
+                this.selectedIssue.set(undefined);
+                this.volumeOptions.set([]);
+                this.issueOptions.set([]);
+                this.seriesControl.setValue('');
+                this.seriesFilter.set('');
+                void this.loadSeries(publisherId);
+            }
+        });
+    }
+
+    public async ngOnInit() {
+        if (this.storyArcId()) {
+            const books = await this.booksApi.selectByStoryArc(
+                this.storyArcId()!,
+            );
+            this.books.set(books);
+            this.bookIds.set(books.map((book) => book.id));
+        }
+    }
+
+    protected async setSeries(series: string | undefined) {
+        this.selectedSeries.set(series);
+        this.selectedVolume.set(undefined);
+        this.selectedIssue.set(undefined);
+        this.issueOptions.set([]);
+
+        if (!series) {
+            this.volumeOptions.set([]);
+            return;
+        }
+
+        const seriesBooks = await this.getSeriesBooks(series);
+        const volumes = new Set(
+            seriesBooks
+                .map((book) => book.volume)
+                .filter((volume) => volume != null),
+        );
+        this.volumeOptions.set([...volumes].sort((a, b) =>
+            String(a).localeCompare(String(b)),
+        ));
+    }
+
+    protected selectSeries(event: MatAutocompleteSelectedEvent) {
+        const series = event.option.value as string;
+        this.seriesControl.setValue(series, { emitEvent: true });
+        void this.setSeries(series);
+    }
+
+    protected async setVolume(volume: number | string | undefined) {
+        this.selectedVolume.set(volume);
+        this.selectedIssue.set(undefined);
+
+        const series = this.selectedSeries();
+        if (!series || volume == null) {
+            this.issueOptions.set([]);
+            return;
+        }
+
+        const seriesBooks = await this.getSeriesBooks(series);
+        this.issueOptions.set(
+            seriesBooks
+                .filter((book) => String(book.volume) === String(volume))
+                .sort((a, b) =>
+                    Number(a.number ?? 0) - Number(b.number ?? 0),
+                ),
+        );
+    }
+
+    protected setIssue(issueId: number) {
+        this.selectedIssue.set(
+            this.issueOptions().find((book) => book.id === issueId),
+        );
+    }
+
+    protected addIssue() {
+        const issue = this.selectedIssue();
+        if (!issue || this.bookIds().includes(issue.id)) {
+            return;
+        }
+
+        this.books.update((books) => [...books, issue]);
+        this.bookIds.update((ids) => [...ids, issue.id]);
+        this.resetSelection();
+    }
+
+    protected resetSelection() {
+        this.seriesControl.setValue('');
+        this.seriesFilter.set('');
+        this.filteredSeriesOptions.set(
+            this.seriesOptions().filter((series) =>
+                series.toLocaleLowerCase().includes(''),
+            ),
+        );
+        this.selectedSeries.set(undefined);
+        this.selectedVolume.set(undefined);
+        this.selectedIssue.set(undefined);
+        this.volumeOptions.set([]);
+        this.issueOptions.set([]);
+    }
+
+    protected async removeBook(book: Book) {
+        const [confirmed] = await this.messaging.confirm(
+            'Remove book',
+            `Remove ${this.formatBook(book)} from this story arc?`,
+        );
+        if (!confirmed) {
+            return;
+        }
+
+        this.books.update((books) =>
+            books.filter((item) => item.id !== book.id),
+        );
+        this.bookIds.update((ids) =>
+            ids.filter((id) => id !== book.id),
+        );
+    }
+
+    protected reorder(event: CdkDragDrop<Book[]>) {
+        const reordered = [...this.books()];
+        moveItemInArray(reordered, event.previousIndex, event.currentIndex);
+        this.books.set(reordered);
+        this.bookIds.set(reordered.map((book) => book.id));
+    }
+
+    protected formatBook(book: Book) {
+        const volume = book.volume ? `Vol. ${book.volume}` : '';
+        const issue = book.number ? `#${book.number}` : '';
+        return [book.series, volume, issue].filter(Boolean).join(' - ');
+    }
+
+    private async loadSeries(publisherId: number | undefined) {
+        if (publisherId == null) {
+            this.seriesOptions.set([]);
+            this.filteredSeriesOptions.set([]);
+            return;
+        }
+        const series =
+            await this.booksApi.selectSeriesByPublisher(publisherId);
+        this.seriesOptions.set(series);
+        const filter = this.seriesFilter();
+        this.filteredSeriesOptions.set(
+            series.filter((item) =>
+                item.toLocaleLowerCase().includes(filter),
+            ),
+        );
+    }
+
+    private async getSeriesBooks(series: string) {
+        const books = await this.booksApi.selectByGroup('series', series);
+        const publisherId = this.publisherId();
+        return publisherId == null
+            ? []
+            : books.filter((book) => book.publisherId === publisherId);
+    }
+}

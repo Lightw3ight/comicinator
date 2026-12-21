@@ -1,0 +1,90 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+    <h2
+        mat-dialog-title
+        cdkDrag
+        cdkDragRootElement=".cdk-overlay-pane"
+        cdkDragHandle
+    >
+        {{ storyArc?.name ?? "New Story Arc" }}
+    </h2>
+    <mat-dialog-content>
+        <mat-tab-group>
+            <mat-tab label="Details">
+                <div class="story-arc-form__content">
+                    <div>
+                        @if (imageUrl()) {
+                            <div class="story-arc-form__img-preview">
+                                <img [attr.src]="imageUrl()" />
+                                <button
+                                    class="story-arc-form__remove-image"
+                                    mat-mini-fab
+                                    type="button"
+                                    (click)="clearImage()"
+                                    title="Remove image"
+                                >
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </div>
+                        }
+                        <input
+                            #imageInput
+                            type="file"
+                            accept="image/*"
+                            hidden
+                            (change)="onImageSelected($event)"
+                        />
+                        <button
+                            mat-button
+                            type="button"
+                            (click)="imageInput.click()"
+                        >
+                            <mat-icon>upload</mat-icon>
+                            {{ imageUrl() ? "Change image" : "Upload image" }}
+                        </button>
+                    </div>
+                    <div class="story-arc-form__form-container">
+                        <mat-form-field subscriptSizing="dynamic">
+                            <mat-label>Name</mat-label>
+                            <input matInput formControlName="name" />
+                        </mat-form-field>
+
+                        <mat-form-field subscriptSizing="dynamic">
+                            <mat-label>Publisher</mat-label>
+                            <mat-select
+                                formControlName="publisherId"
+                                (selectionChange)="publisherChanged($event.value)"
+                            >
+                                @for (publisher of publishers(); track publisher.id) {
+                                    <mat-option [value]="publisher.id">
+                                        {{ publisher.name }}
+                                    </mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field subscriptSizing="dynamic">
+                            <mat-label>Description</mat-label>
+                            <textarea
+                                matInput
+                                formControlName="description"
+                                rows="10"
+                            ></textarea>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Books">
+                <cbx-story-arc-books
+                    [storyArcId]="storyArc?.id"
+                    [publisherId]="form.controls.publisherId.value"
+                    [(bookIds)]="bookIds"
+                />
+            </mat-tab>
+        </mat-tab-group>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button type="button" mat-dialog-close>Cancel</button>
+        <button mat-button type="submit" cdkFocusInitial>Save</button>
+    </mat-dialog-actions>
+</form>

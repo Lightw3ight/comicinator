@@ -1,0 +1,38 @@
+.story-arc-form__content {
+    display: grid;
+    grid-template-columns: 200px auto;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+mat-form-field {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.story-arc-form__img-preview {
+    width: 200px;
+    position: relative;
+
+    .story-arc-form__remove-image {
+        opacity: 0;
+    }
+
+    &:hover {
+        .story-arc-form__remove-image {
+            opacity: 1;
+        }
+    }
+
+    img {
+        width: 100%;
+    }
+}
+
+.story-arc-form__remove-image {
+    position: absolute;
+    z-index: 1;
+    left: calc(50% - 20px);
+    top: calc(50% - 20px);
+    transition: opacity ease-in-out 0.2s;
+}

@@ -69,6 +69,19 @@ const LOCATION_METHODS = [
     'selectByIds',
 ];
 
+const STORY_ARC_METHODS = [
+    'selectMany',
+    'selectManyCount',
+    'create',
+    'update',
+    'remove',
+    'selectByBook',
+    'selectById',
+    'selectImage',
+    'selectByIds',
+    'addBook',
+];
+
 const SERIES_METHODS = [
     'selectAll',
     'followSeries',
@@ -101,6 +114,8 @@ const BOOK_METHODS = [
     'selectByCharacter',
     'selectByTeam',
     'selectByLocation',
+    'selectByStoryArc',
+    'selectSeriesByPublisher',
     'selectGrouped',
     'selectGroupedCount',
     'selectByGroup',
@@ -145,6 +160,7 @@ contextBridge.exposeInMainWorld('electron', {
     ...createHandlerPassthroughs('pub', PUBLISHER_METHODS),
     ...createHandlerPassthroughs('setting', SETTING_METHODS),
     ...createHandlerPassthroughs('loc', LOCATION_METHODS),
+    ...createHandlerPassthroughs('arc', STORY_ARC_METHODS),
     ...createHandlerPassthroughs('team', TEAM_METHODS),
     ...createHandlerPassthroughs('char', CHARACTER_METHODS),
     ...createHandlerPassthroughs('fs', FILE_SYSTEM_METHODS),

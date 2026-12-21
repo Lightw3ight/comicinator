@@ -15,6 +15,10 @@ import { UserBookState } from '../../core/models/user-book-state.interface';
     templateUrl: 'book-list-item.component.html',
     styleUrl: 'book-list-item.component.scss',
     imports: [MatIcon, MatIconButton, ThumbActionsComponent],
+    host: {
+        '[class.book-item--dim-read]':
+            'dimReadBooks() && bookState()?.complete',
+    },
 })
 export class BookListItemComponent {
     private dialog = inject(MatDialog);
@@ -23,6 +27,7 @@ export class BookListItemComponent {
 
     public readonly book = input<Book>();
     public readonly bookId = input<number>();
+    public readonly dimReadBooks = input(false);
 
     protected thumbSrc = this.computeThumbSrc();
     protected bookData = this.computeBookData();

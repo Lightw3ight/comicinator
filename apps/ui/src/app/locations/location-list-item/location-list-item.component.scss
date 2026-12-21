@@ -15,7 +15,7 @@
     background-position: center center;
 
     &:hover {
-        .location-item__edit {
+        cbx-thumb-actions {
             opacity: 1;
         }
     }
@@ -28,10 +28,6 @@
     text-shadow: 0 0 10px black;
 }
 
-.location-item__edit {
-    position: absolute;
-    transition: opacity 0.2s ease-in-out;
-    top: 8px;
-    right: 8px;
+cbx-thumb-actions {
     opacity: 0;
 }

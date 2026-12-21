@@ -45,6 +45,12 @@ export function withBooksSearchFeature() {
                     patchState(store, addEntities(books));
                     return books;
                 },
+                async searchByStoryArc(storyArcId: number) {
+                    const books =
+                        await booksApiService.selectByStoryArc(storyArcId);
+                    patchState(store, addEntities(books));
+                    return books;
+                },
             };
         }),
     );

@@ -1,0 +1,38 @@
+@if (storyArc(); as arc) {
+    <div
+        class="story-arc__banner"
+        [class.story-arc__banner--compact]="books().length > 0"
+    >
+        @if (books().length === 0) {
+            <div>
+                <img [attr.src]="imageUrl()" />
+            </div>
+        }
+
+        <div>
+            <cbx-page-header [title]="arc.name">
+                <button
+                    mat-icon-button
+                    (click)="deleteStoryArc()"
+                    title="Delete story arc"
+                >
+                    <mat-icon>delete</mat-icon>
+                </button>
+                <button mat-icon-button (click)="edit()" title="Edit story arc">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </cbx-page-header>
+
+            <div class="story-arc__details">
+                <!-- @if (publisher()) {
+                    <p><label>Publisher:</label> {{ publisher() }}</p>
+                } -->
+                <p>{{ arc.description ?? 'No Description' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="story-arc__lists">
+        <cbx-book-list [books]="books()" dimReadBooks />
+    </div>
+}

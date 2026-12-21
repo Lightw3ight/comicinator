@@ -45,6 +45,24 @@
                 <mat-icon>edit</mat-icon>
             </button>
 
+            <button
+                mat-icon-button
+                [matMenuTriggerFor]="storyArcMenu"
+                title="Add to story arc"
+            >
+                <mat-icon>add_circle</mat-icon>
+            </button>
+            <mat-menu #storyArcMenu="matMenu">
+                @for (storyArc of storyArcs(); track storyArc.id) {
+                    <button
+                        mat-menu-item
+                        (click)="addToStoryArc(storyArc)"
+                    >
+                        {{ storyArc.name }}
+                    </button>
+                }
+            </mat-menu>
+
             <button mat-icon-button (click)="removeBook()" title="Delete">
                 <mat-icon>delete</mat-icon>
             </button>

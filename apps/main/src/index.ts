@@ -19,6 +19,7 @@ import { LibraryController } from './data/library/library-controller';
 import { userDb } from './data/user-db';
 import { UserBookStateController } from './data/user-book-state/user-book-state.controller';
 import { FollowSeriesController } from './data/follow-series/follow-series.controller';
+import { StoryArcController } from './data/story-arc/story-arc-controller';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (require('electron-squirrel-startup')) {
@@ -130,6 +131,14 @@ app.on('ready', () => {
         return await handleEntityImageRequest(buffer);
     });
 
+    protocol.handle('arc-img', async (request) => {
+        const match = request.url.match(/(?<=arc-img:\/\/)\d+/);
+        const id = Number(match![0]);
+        const buffer = await StoryArcController.selectImage(id);
+
+        return await handleEntityImageRequest(buffer);
+    });
+
     createWindow();
 });
 
@@ -211,3 +220,4 @@ registerControllerHandlers('book', BookController);
 registerControllerHandlers('lib', LibraryController);
 registerControllerHandlers('userBook', UserBookStateController);
 registerControllerHandlers('series', FollowSeriesController);
+registerControllerHandlers('arc', StoryArcController);

@@ -1,0 +1,97 @@
+<div class="story-arc-books__add">
+    <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Series</mat-label>
+        <input
+            matInput
+            [formControl]="seriesControl"
+            [matAutocomplete]="seriesAutocomplete"
+            placeholder="Type to search"
+        />
+        <mat-autocomplete
+            #seriesAutocomplete="matAutocomplete"
+            (optionSelected)="selectSeries($event)"
+        >
+            @for (series of filteredSeriesOptions(); track series) {
+                <mat-option [value]="series">{{ series }}</mat-option>
+            }
+        </mat-autocomplete>
+    </mat-form-field>
+
+    <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Volume (year)</mat-label>
+        <mat-select
+            [value]="selectedVolume()"
+            [disabled]="!selectedSeries()"
+            (selectionChange)="setVolume($event.value)"
+        >
+            @for (volume of volumeOptions(); track volume) {
+                <mat-option [value]="volume">{{ volume }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Issue</mat-label>
+        <mat-select
+            [value]="selectedIssue()?.id"
+            [disabled]="selectedVolume() == null"
+            (selectionChange)="setIssue($event.value)"
+        >
+            @for (issue of issueOptions(); track issue.id) {
+                <mat-option [value]="issue.id">
+                    @if (issue.number) {
+                        #{{ issue.number }}
+                    } @else {
+                        {{ issue.title }}
+                    }
+                </mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <button
+        mat-button
+        type="button"
+        [disabled]="selectedIssue() == null"
+        (click)="addIssue()"
+    >
+        <mat-icon>add</mat-icon>
+        Add
+    </button>
+</div>
+
+<div
+    class="story-arc-books__list"
+    cdkDropList
+    (cdkDropListDropped)="reorder($event)"
+>
+    <div class="story-arc-books__header">
+        <span></span>
+        <span>Name</span>
+        <span>Volume</span>
+        <span>Issue</span>
+        <span></span>
+    </div>
+    @for (book of books(); track book.id) {
+        <div class="story-arc-books__item" cdkDrag>
+            <mat-icon class="story-arc-books__drag" cdkDragHandle>
+                drag_handle
+            </mat-icon>
+            <span class="story-arc-books__name">{{
+                book.series ?? book.title
+            }}</span>
+            <span>{{ book.volume ?? '-' }}</span>
+            <span>{{ book.number ?? '-' }}</span>
+            <div class="story-arc-books__item-remove">
+                <button
+                    mat-icon-button
+                    type="button"
+                    title="Remove book"
+                    (click)="removeBook(book)"
+                >
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </div>
+    }
+</div>

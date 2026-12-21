@@ -1,8 +1,11 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
+import { MatIcon } from '@angular/material/icon';
+import { firstValueFrom } from 'rxjs';
 import { Location } from '../../core/models/location.interface';
 import { generateImageCssSrc } from '../../shared/generate-image-path';
-import { IconButtonComponent } from '../../shared/icon-button/icon-button.component';
+import { ThumbActionsComponent } from '../../shared/thumb-actions/thumb-actions.component';
 import { LocationFormComponent } from '../location-form/location-form.component';
 import { LocationsStore } from '../../core/store/locations/locations.store';
 
@@ -10,7 +13,7 @@ import { LocationsStore } from '../../core/store/locations/locations.store';
     selector: 'cbx-location-list-item',
     templateUrl: 'location-list-item.component.html',
     styleUrl: 'location-list-item.component.scss',
-    imports: [IconButtonComponent],
+    imports: [MatIcon, MatIconButton, ThumbActionsComponent],
     host: {
         '[style.backgroundImage]': 'imageCssUrl()',
     },
@@ -24,14 +27,17 @@ export class LocationListItemComponent {
 
     protected readonly imageCssUrl = this.computeImageUrlSrc();
     protected readonly locationData = this.computeLocationData();
+    private readonly timeStamp = signal<Date | undefined>(undefined);
 
-    public onEditClick(args: MouseEvent) {
+    public async onEditClick(args: MouseEvent) {
         args.stopPropagation();
-        this.dialog.open(LocationFormComponent, {
+        const ref = this.dialog.open(LocationFormComponent, {
             data: this.locationData(),
             minWidth: 700,
             disableClose: true,
         });
+        await firstValueFrom(ref.afterClosed());
+        this.timeStamp.set(new Date());
     }
 
     private computeImageUrlSrc() {
@@ -39,7 +45,7 @@ export class LocationListItemComponent {
             return generateImageCssSrc(
                 this.locationData().id,
                 'loc',
-                this.locationData().lastUpdated,
+                this.timeStamp() ?? this.locationData().lastUpdated,
             );
         });
     }

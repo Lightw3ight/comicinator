@@ -9,6 +9,7 @@ import { Team } from '../team/team';
 import { Book } from './book';
 import { BookCharacter } from './book-character';
 import { BookLocation } from './book-location';
+import { BookStoryArc } from './book-story-arc';
 import { BookTeam } from './book-team';
 import { createBookSort } from './create-book-sort';
 import { UserBookStateController } from '../user-book-state/user-book-state.controller';
@@ -180,7 +181,6 @@ export class BookController {
                 attributes: [],
             },
         });
-
         return results.map((o) => o.get({ plain: true }));
     }
 
@@ -199,6 +199,31 @@ export class BookController {
         });
 
         return results.map((o) => o.get({ plain: true }));
+    }
+
+    public static async selectByStoryArc(
+        storyArcId: number,
+    ) {
+        const links = await BookStoryArc.findAll({
+            where: { storyArcId },
+            order: [['order', 'ASC']],
+        });
+
+        if (links.length === 0) {
+            return [];
+        }
+
+        const bookIds = links.map((link) => link.bookId);
+        const results = await Book.findAll({
+            where: { id: bookIds },
+        });
+        const booksById = new Map(
+            results.map((book) => [book.id, book.get({ plain: true })]),
+        );
+
+        return bookIds
+            .map((bookId) => booksById.get(bookId))
+            .filter((book): book is Book => book != null);
     }
 
     public static async selectGroupedCount(
@@ -269,6 +294,21 @@ export class BookController {
         });
 
         return results.map((o) => o.get({ plain: true }));
+    }
+
+    public static async selectSeriesByPublisher(publisherId: number) {
+        const results = await Book.findAll({
+            where: {
+                publisherId,
+            },
+            attributes: ['series'],
+            group: ['series'],
+            order: [['series', 'ASC']],
+        });
+
+        return results
+            .map((o) => o.get({ plain: true }).series)
+            .filter((series): series is string => !!series);
     }
 
     public static async create(

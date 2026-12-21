@@ -1,9 +1,11 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 import { firstValueFrom } from 'rxjs';
 import { Team } from '../../core/models/team.interface';
 import { generateImageCssSrc } from '../../shared/generate-image-path';
-import { IconButtonComponent } from '../../shared/icon-button/icon-button.component';
+import { ThumbActionsComponent } from '../../shared/thumb-actions/thumb-actions.component';
 import { TeamFormComponent } from '../team-form/team-form.component';
 import { TeamsStore } from '../../core/store/teams/teams.store';
 
@@ -11,7 +13,7 @@ import { TeamsStore } from '../../core/store/teams/teams.store';
     selector: 'cbx-team-list-item',
     templateUrl: 'team-list-item.component.html',
     styleUrl: 'team-list-item.component.scss',
-    imports: [IconButtonComponent],
+    imports: [MatIcon, MatIconButton, ThumbActionsComponent],
     host: {
         '[style.backgroundImage]': 'imageCssUrl()',
     },

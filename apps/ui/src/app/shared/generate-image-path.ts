@@ -1,6 +1,6 @@
 export function generateImagePath(
     id: number,
-    type: 'char' | 'team' | 'loc',
+    type: 'char' | 'team' | 'loc' | 'arc',
     timeStamp?: Date,
 ) {
     const ts = timeStamp ? `?${timeStamp.getTime()}` : '';
@@ -9,7 +9,7 @@ export function generateImagePath(
 
 export function generateImageCssSrc(
     id: number,
-    type: 'char' | 'team' | 'loc',
+    type: 'char' | 'team' | 'loc' | 'arc',
     timeStamp?: Date,
 ) {
     return `url("${generateImagePath(id, type, timeStamp)}")`;

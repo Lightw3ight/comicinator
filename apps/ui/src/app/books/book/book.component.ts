@@ -18,6 +18,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTab, MatTabGroup } from '@angular/material/tabs';
+import { MatMenuModule } from '@angular/material/menu';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { CharacterListComponent } from '../../characters/character-list/character-list.component';
@@ -36,6 +37,8 @@ import { BookDetailsStore } from './store/book-details.store';
 import { DatePipe } from '@angular/common';
 import { PublishersStore } from '../../core/store/publishers/publishers.store';
 import { UserBookState } from '../../core/models/user-book-state.interface';
+import { StoryArc } from '../../core/models/story-arc.interface';
+import { StoryArcsStore } from '../../core/store/story-arcs/story-arcs.store';
 
 export type ImageFit = 'width' | 'height' | 'all';
 
@@ -60,6 +63,7 @@ export const FIT_KEY = 'image-viewer-fit';
         DatePipe,
         MatMiniFabButton,
         RouterLink,
+        MatMenuModule,
     ],
 })
 export class BookComponent {
@@ -72,6 +76,7 @@ export class BookComponent {
     private bookDetailsStore = inject(BookDetailsStore);
     private bookViewer = inject(BookViewerService);
     private publisherStore = inject(PublishersStore);
+    private storyArcsStore = inject(StoryArcsStore);
 
     public readonly id = input.required({ transform: numberAttribute });
 
@@ -85,6 +90,7 @@ export class BookComponent {
     protected readonly activeTabIndex = signal(0);
     protected readonly publisher = this.computePublisher();
     protected readonly bookState = this.computeBookState();
+    protected readonly storyArcs = signal<StoryArc[]>([]);
 
     constructor() {
         effect(() => {
@@ -94,6 +100,19 @@ export class BookComponent {
                 this.bookDetailsStore.setActiveBook(id);
             });
         });
+
+        void this.loadStoryArcs();
+    }
+
+    protected async addToStoryArc(storyArc: StoryArc) {
+        const book = this.book();
+        if (book) {
+            await this.storyArcsStore.addBook(storyArc.id, book.id);
+        }
+    }
+
+    private async loadStoryArcs() {
+        this.storyArcs.set(await this.storyArcsStore.loadAll());
     }
 
     protected async openBook() {

@@ -1,0 +1,13 @@
+<cbx-streaming-thumb-list
+    [data]="dataSource()"
+    (columnCountChange)="onColumnCountChange($event)"
+    [itemWidth]="232"
+    [itemHeight]="332"
+>
+    <ng-template thumbListItemTemplate let-storyArcId>
+        <cbx-story-arc-list-item
+            [routerLink]="['/story-arcs', storyArcId]"
+            [storyArcId]="storyArcId"
+        />
+    </ng-template>
+</cbx-streaming-thumb-list>

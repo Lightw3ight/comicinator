@@ -1,5 +1,7 @@
-<button icon-button (click)="onEditClick($event)" class="team-item__edit">
-    <i class="bi bi-pencil"></i>
-</button>
-
 <div class="team-item__name">{{ teamData().name }}</div>
+
+<cbx-thumb-actions>
+    <button mat-icon-button (click)="onEditClick($event)" title="Edit">
+        <mat-icon>edit</mat-icon>
+    </button>
+</cbx-thumb-actions>

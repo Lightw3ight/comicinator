@@ -1,5 +1,7 @@
-<button icon-button (click)="onEditClick($event)" class="location-item__edit">
-    <i class="bi bi-pencil"></i>
-</button>
-
 <div class="location-item__name">{{ locationData().name }}</div>
+
+<cbx-thumb-actions>
+    <button mat-icon-button (click)="onEditClick($event)" title="Edit">
+        <mat-icon>edit</mat-icon>
+    </button>
+</cbx-thumb-actions>
