@@ -28,6 +28,7 @@ export class BookListItemComponent {
     public readonly book = input<Book>();
     public readonly bookId = input<number>();
     public readonly dimReadBooks = input(false);
+    public readonly storyArcId = input<number>();
 
     protected thumbSrc = this.computeThumbSrc();
     protected bookData = this.computeBookData();
@@ -41,7 +42,10 @@ export class BookListItemComponent {
 
     protected onViewClick(args: MouseEvent) {
         args.stopPropagation();
-        this.bookViewer.openBook(this.bookData()!);
+        this.bookViewer.openBook(
+            this.bookData()!,
+            this.storyArcId(),
+        );
     }
 
     protected onEditClick(args: MouseEvent) {

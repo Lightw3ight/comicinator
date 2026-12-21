@@ -10,14 +10,17 @@ export class BookViewerService {
     private dialog = inject(MatDialog);
     private bookStore = inject(BooksStore);
 
-    public async openBook(bookOrId: Book | number) {
+    public async openBook(
+        bookOrId: Book | number,
+        storyArcId?: number,
+    ) {
         const book: Book =
             typeof bookOrId === 'number'
                 ? this.bookStore.entityMap()[bookOrId]
                 : bookOrId;
 
         const ref = this.dialog.open(BookViewerComponent, {
-            data: book,
+            data: { book, storyArcId },
             minWidth: '100vw',
             minHeight: '100vh',
             panelClass: 'book-viewer__panel',

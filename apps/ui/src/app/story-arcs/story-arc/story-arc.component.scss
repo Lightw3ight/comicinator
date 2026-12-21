@@ -1,31 +1,14 @@
 :host {
     display: block;
-    padding: 0;
-    --page-header-height: 50px;
-}
-
-.story-arc__banner {
-    display: grid;
-    grid-template-columns: 200px auto;
-    gap: 24px;
-    padding: 24px;
-    background-color: var(--page-header-background);
-    align-items: flex-start;
-}
-
-.story-arc__banner--compact {
-    grid-template-columns: 1fr;
-}
-
-img {
-    width: 100%;
+    color: white;
 }
 
 .story-arc__details {
-    font-size: 14px;
+    padding: 24px;
+    background-color: #00000011;
 
-    label {
-        color: var(--brand-color);
+    p {
+        margin: 0;
     }
 }
 

@@ -28,6 +28,7 @@ export class BookListComponent implements OnDestroy {
 
     public books = input.required<Book[]>();
     public dimReadBooks = input(false, { transform: booleanAttribute });
+    public storyArcId = input<number>();
 
     public async ngOnDestroy() {
         await this.electron.abortImageQueue();

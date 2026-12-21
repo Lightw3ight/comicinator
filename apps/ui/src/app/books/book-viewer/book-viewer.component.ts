@@ -45,7 +45,11 @@ export const ZOOM_KEY = 'image-viewer-zoom';
 export class BookViewerComponent implements OnDestroy, OnInit {
     private bookStore = inject(BooksStore);
     private electronService = inject(ElectronService);
-    protected bookArg = inject<Book>(MAT_DIALOG_DATA);
+    private viewerArgs = inject<{ book: Book; storyArcId?: number }>(
+        MAT_DIALOG_DATA,
+    );
+    protected bookArg = this.viewerArgs.book;
+    private storyArcId = this.viewerArgs.storyArcId;
     private messagingService = inject(MessagingService);
 
     private readonly book = signal(this.bookArg);
@@ -83,7 +87,16 @@ export class BookViewerComponent implements OnDestroy, OnInit {
 
         this.loadImages();
 
-        if (book.series && book.number) {
+        if (this.storyArcId != null) {
+            this.bookStore.searchByStoryArc(this.storyArcId).then((books) => {
+                const currentIndex = books.findIndex((item) =>
+                    item.id === book.id
+                );
+                this.nextBook.set(
+                    currentIndex >= 0 ? books[currentIndex + 1] : undefined,
+                );
+            });
+        } else if (book.series && book.number) {
             this.bookStore.searchNextInSeries(book).then((nextBook) => {
                 this.nextBook.set(nextBook);
             });
