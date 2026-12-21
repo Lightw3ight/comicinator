@@ -32,6 +32,15 @@ export class BooksApiService {
         return await this.electron.run<Book[]>('bookSelectByIds', ids);
     }
 
+    public async selectByExternalIds(
+        externalIds: number[],
+    ): Promise<Book[]> {
+        return await this.electron.run<Book[]>(
+            'bookSelectByExternalIds',
+            externalIds,
+        );
+    }
+
     public async selectByLibrary(
         libraryId: number,
         filter: string | undefined,

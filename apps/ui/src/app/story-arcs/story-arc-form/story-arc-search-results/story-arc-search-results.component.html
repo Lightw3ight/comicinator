@@ -1,0 +1,57 @@
+<h2
+    mat-dialog-title
+    cdkDrag
+    cdkDragRootElement=".cdk-overlay-pane"
+    cdkDragHandle
+>
+    Search for: {{ initialSearch }}
+</h2>
+<mat-dialog-content>
+    <div class="story-arc-search__container">
+        <div>
+            @if (loading()) {
+                <mat-progress-bar mode="indeterminate" />
+            }
+            <table
+                mat-table
+                matSort
+                matSortActive="name"
+                matSortDirection="asc"
+                [dataSource]="results()"
+            >
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+                    <td mat-cell *matCellDef="let item">{{ item.name }}</td>
+                </ng-container>
+                <ng-container matColumnDef="publisher">
+                    <th mat-header-cell *matHeaderCellDef>Publisher</th>
+                    <td mat-cell *matCellDef="let item">{{ item.publisher?.name ?? '-' }}</td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr
+                    mat-row
+                    *matRowDef="let row; columns: displayedColumns"
+                    (click)="selectItem(row)"
+                    [class.story-arc-search__selected]="selectedItem() === row"
+                ></tr>
+            </table>
+        </div>
+        <div class="story-arc-search__preview">
+            @if (selectedItem(); as item) {
+                <img [attr.src]="item.image.mediumUrl" />
+            }
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button
+        mat-button
+        type="button"
+        cdkFocusInitial
+        [disabled]="selectedItem() == null"
+        (click)="selectCurrent()"
+    >
+        Select
+    </button>
+</mat-dialog-actions>

@@ -21,6 +21,8 @@ import { LocationResult } from './models/location-result.interface';
 import { PersonStub } from './models/person-stub.interface';
 import { TeamResult } from './models/team-result.interface';
 import { VolumeResult } from './models/volume-result.interface';
+import { StoryArcResultDto } from './dto/story-arc-result-dto.interface';
+import { StoryArcResult } from './models/story-arc-result.interface';
 
 export const API_TYPES = {
     character: '4005',
@@ -28,6 +30,7 @@ export const API_TYPES = {
     issue: '4000',
     team: '4060',
     location: '4020',
+    storyArc: '4045',
 };
 
 @Injectable({ providedIn: 'root' })
@@ -164,6 +167,25 @@ export class ComicVineService {
         );
     }
 
+    public async searchStoryArcs(name: string): Promise<StoryArcResult[]> {
+        const filter = isNaN(Number(name))
+            ? `name:${encodeURIComponent(name)}`
+            : `id:${name}`;
+        const url = this.makeUrl('story_arcs', {
+            filter,
+            sort: 'name:asc',
+        });
+        return firstValueFrom(
+            this.http
+                .get<ApiResponseDto<StoryArcResultDto[]>>(url)
+                .pipe(
+                    map((result) =>
+                        result.results.map(this.mapStoryArcResult),
+                    ),
+                ),
+        );
+    }
+
     public async getCharacter(id: number) {
         const url = this.makeUrl(`character/${API_TYPES.character}-${id}`);
         const response = await firstValueFrom(
@@ -209,6 +231,16 @@ export class ComicVineService {
         }
 
         return this.mapTeamResult(response.results);
+    }
+
+    public async getStoryArc(id: number) {
+        const url = this.makeUrl(
+            `story_arc/${API_TYPES.storyArc}-${id}`,
+        );
+        const response = await firstValueFrom(
+            this.http.get<ApiResponseDto<StoryArcResultDto>>(url),
+        );
+        return this.mapStoryArcResult(response.results);
     }
 
     private mapCharacterResult = (dto: CharacterResultDto): CharacterResult => {
@@ -295,6 +327,23 @@ export class ComicVineService {
             issues: dto.issue_credits
                 ? dto.issue_credits.map(this.mapItemBase)
                 : undefined,
+        };
+    };
+
+    private mapStoryArcResult = (
+        dto: StoryArcResultDto,
+    ): StoryArcResult => {
+        return {
+            ...this.mapItemBase(dto),
+            image: this.mapImage(dto.image),
+            deck: dto.deck,
+            description: dto.description,
+            publisher: dto.publisher
+                ? this.mapItemBase(dto.publisher)
+                : undefined,
+            issues: dto.issues?.map(this.mapItemBase),
+            dateAdded: this.mapDate(dto.date_added),
+            dateLastUpdated: this.mapDate(dto.date_last_updated),
         };
     };
 

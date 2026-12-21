@@ -1,0 +1,13 @@
+.story-arc-search__container {
+    display: grid;
+    grid-template-columns: 420px 200px;
+    gap: 24px;
+}
+
+.story-arc-search__preview img {
+    width: 200px;
+}
+
+.story-arc-search__selected {
+    background: rgba(255, 255, 255, 0.12);
+}

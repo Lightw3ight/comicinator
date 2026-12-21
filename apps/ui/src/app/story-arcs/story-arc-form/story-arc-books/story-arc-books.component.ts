@@ -57,8 +57,14 @@ export class StoryArcBooksComponent implements OnInit {
     protected seriesFilter = signal('');
     protected filteredSeriesOptions = signal<string[]>([]);
     private previousPublisherId: number | undefined;
+    private bookLoadSequence = 0;
 
     constructor() {
+        effect(() => {
+            const ids = this.bookIds();
+            void this.loadBooksByIds(ids);
+        });
+
         this.seriesControl.valueChanges.subscribe((value) => {
             const filter = (value ?? '').trim().toLocaleLowerCase();
             this.seriesFilter.set(filter);
@@ -219,6 +225,26 @@ export class StoryArcBooksComponent implements OnInit {
         const volume = book.volume ? `Vol. ${book.volume}` : '';
         const issue = book.number ? `#${book.number}` : '';
         return [book.series, volume, issue].filter(Boolean).join(' - ');
+    }
+
+    private async loadBooksByIds(ids: number[]) {
+        const sequence = ++this.bookLoadSequence;
+
+        if (ids.length === 0) {
+            this.books.set([]);
+            return;
+        }
+
+        const books = await this.booksApi.selectByIds(ids);
+        if (sequence !== this.bookLoadSequence) {
+            return;
+        }
+        const booksById = new Map(books.map((book) => [book.id, book]));
+        this.books.set(
+            ids
+                .map((id) => booksById.get(id))
+                .filter((book): book is Book => book != null),
+        );
     }
 
     private async loadSeries(publisherId: number | undefined) {

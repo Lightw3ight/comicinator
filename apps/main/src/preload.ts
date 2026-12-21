@@ -105,6 +105,7 @@ const BOOK_METHODS = [
     'setReadDetails',
     'selectById',
     'selectByIds',
+    'selectByExternalIds',
     'selectMany',
     'search',
     'startsWith',

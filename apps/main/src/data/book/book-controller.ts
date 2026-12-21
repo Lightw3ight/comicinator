@@ -85,6 +85,17 @@ export class BookController {
         return results.map((o) => o.get({ plain: true }));
     }
 
+    public static async selectByExternalIds(externalIds: number[]) {
+        if (externalIds.length === 0) {
+            return [];
+        }
+
+        const results = await Book.findAll({
+            where: { externalId: externalIds },
+        });
+        return results.map((book) => book.get({ plain: true }));
+    }
+
     public static async selectMany(options: SelectOptions<Book>) {
         const where = generateWhere(['title', 'series'], options);
 

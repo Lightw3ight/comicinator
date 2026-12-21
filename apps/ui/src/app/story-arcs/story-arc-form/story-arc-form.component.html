@@ -5,7 +5,7 @@
         cdkDragRootElement=".cdk-overlay-pane"
         cdkDragHandle
     >
-        {{ storyArc?.name ?? "New Story Arc" }}
+        {{ storyArc?.name ?? 'New Story Arc' }}
     </h2>
     <mat-dialog-content>
         <mat-tab-group>
@@ -39,22 +39,38 @@
                             (click)="imageInput.click()"
                         >
                             <mat-icon>upload</mat-icon>
-                            {{ imageUrl() ? "Change image" : "Upload image" }}
+                            {{ imageUrl() ? 'Change image' : 'Upload image' }}
                         </button>
                     </div>
                     <div class="story-arc-form__form-container">
                         <mat-form-field subscriptSizing="dynamic">
                             <mat-label>Name</mat-label>
                             <input matInput formControlName="name" />
+                            @if (form.value.name && showSearch()) {
+                                <button
+                                    matSuffix
+                                    mat-icon-button
+                                    type="button"
+                                    title="Search ComicVine"
+                                    (click)="scan()"
+                                >
+                                    <mat-icon>search</mat-icon>
+                                </button>
+                            }
                         </mat-form-field>
 
                         <mat-form-field subscriptSizing="dynamic">
                             <mat-label>Publisher</mat-label>
                             <mat-select
                                 formControlName="publisherId"
-                                (selectionChange)="publisherChanged($event.value)"
+                                (selectionChange)="
+                                    publisherChanged($event.value)
+                                "
                             >
-                                @for (publisher of publishers(); track publisher.id) {
+                                @for (
+                                    publisher of publishers();
+                                    track publisher.id
+                                ) {
                                     <mat-option [value]="publisher.id">
                                         {{ publisher.name }}
                                     </mat-option>
