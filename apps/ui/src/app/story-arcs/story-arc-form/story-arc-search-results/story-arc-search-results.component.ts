@@ -12,8 +12,10 @@ import {
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { ComicVineService } from '../../../core/api/comic-vine/comic-vine-api.service';
-import { StoryArcResult } from '../../../core/api/comic-vine/models/story-arc-result.interface';
+import {
+    StoryArcSearchProvider,
+    StoryArcSearchResult,
+} from '../story-arc-search-provider.interface';
 
 @Component({
     selector: 'cbx-story-arc-search-results',
@@ -33,17 +35,23 @@ import { StoryArcResult } from '../../../core/api/comic-vine/models/story-arc-re
     ],
 })
 export class StoryArcSearchResultsComponent {
-    private comicVineService = inject(ComicVineService);
     private dialogRef = inject(
         MatDialogRef<StoryArcSearchResultsComponent>,
     );
+    private dialogData = inject<{
+        search: string;
+        provider: StoryArcSearchProvider;
+    }>(MAT_DIALOG_DATA);
 
-    protected initialSearch = inject<string>(MAT_DIALOG_DATA);
+    protected providerName = this.dialogData.provider.name;
+    protected initialSearch = this.dialogData.search;
     protected displayedColumns = ['name', 'publisher'];
     protected results = signal(
-        new MatTableDataSource<StoryArcResult>([]),
+        new MatTableDataSource<StoryArcSearchResult>([]),
     );
-    protected selectedItem = signal<StoryArcResult | undefined>(undefined);
+    protected selectedItem = signal<
+        StoryArcSearchResult | undefined
+    >(undefined);
     protected loading = signal(true);
     private sort = viewChild(MatSort);
 
@@ -55,19 +63,23 @@ export class StoryArcSearchResultsComponent {
         });
     }
 
-    protected selectItem(item: StoryArcResult) {
+    protected selectItem(item: StoryArcSearchResult) {
         this.selectedItem.set(item);
     }
 
-    protected selectCurrent() {
+    protected async selectCurrent() {
         if (this.selectedItem()) {
-            this.dialogRef.close(this.selectedItem());
+            const result = this.selectedItem()!;
+            const details =
+                await this.dialogData.provider.getDetails(result.id);
+            this.dialogRef.close({ result, details });
         }
     }
 
     private async search(search: string) {
         this.loading.set(true);
-        const results = await this.comicVineService.searchStoryArcs(search);
+        const results =
+            await this.dialogData.provider.search(search);
         const exactMatch =
             results.find(
                 (item) =>

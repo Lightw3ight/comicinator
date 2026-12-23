@@ -12,11 +12,11 @@
 }
 
 .story-arc-books__item {
-    display: grid;
-    grid-template-columns: 32px minmax(180px, 2fr) 72px 72px 56px;
-    align-items: center;
-    min-height: 48px;
-    padding: 4px 8px;
+    // display: grid;
+    // grid-template-columns: 32px 48px minmax(180px, 2fr) 72px 72px 96px;
+    // align-items: center;
+    // min-height: 48px;
+    // padding: 4px 8px;
     background-color: #303030;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -26,24 +26,22 @@
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
 }
 
-.story-arc-books__header {
+.story-arc-books__row {
     display: grid;
-    grid-template-columns: 32px minmax(180px, 2fr) 72px 72px 56px;
+    grid-template-columns: 40px 40px auto 72px 40px 80px;
+    min-height: 48px;
     align-items: center;
-    min-height: 40px;
-    padding: 4px 8px;
+    gap: 8px;
+}
+
+.story-arc-books__header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 12px;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.7);
 }
 
-.story-arc-books__header span:nth-child(3),
-.story-arc-books__header span:nth-child(4),
-.story-arc-books__item-remove,
-.story-arc-books__item span:nth-child(3),
-.story-arc-books__item span:nth-child(4),
-.story-arc-books__item-remove {
+.text-right {
     text-align: right;
 }
 
@@ -53,4 +51,26 @@
 
 .story-arc-books__drag {
     cursor: grab;
+    margin: 8px;
+}
+
+.story-arc-books__item-remove {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.story-arc-books__position-panel {
+    width: 120px;
+    background: #303030;
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+.story-arc-books__position {
+    padding-right: 16px;
+}
+
+.story-arc-books__header span:nth-child(2) {
+    padding-right: 16px;
 }

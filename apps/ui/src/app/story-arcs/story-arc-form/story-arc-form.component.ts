@@ -25,17 +25,22 @@ import {
 import { MatIcon } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatTab, MatTabGroup } from '@angular/material/tabs';
 import { StoryArc } from '../../core/models/story-arc.interface';
 import { PublishersStore } from '../../core/store/publishers/publishers.store';
 import { StoryArcsStore } from '../../core/store/story-arcs/story-arcs.store';
 import { StoryArcBooksComponent } from './story-arc-books/story-arc-books.component';
-import { ComicVineService } from '../../core/api/comic-vine/comic-vine-api.service';
 import { SettingsStore } from '../../core/store/settings/settings.store';
 import { BooksApiService } from '../../core/api/books/books-api.service';
 import { StoryArcSearchResultsComponent } from './story-arc-search-results/story-arc-search-results.component';
 import { MissingStoryArcBooksComponent } from './missing-story-arc-books/missing-story-arc-books.component';
 import { firstValueFrom } from 'rxjs';
+import { StoryArcSearchProviderRegistry } from './providers/story-arc-search-provider.registry';
+import {
+    StoryArcSearchDetails,
+    StoryArcSearchResult,
+} from './story-arc-search-provider.interface';
 
 @Component({
     selector: 'cbx-story-arc-form',
@@ -52,6 +57,7 @@ import { firstValueFrom } from 'rxjs';
         MatIcon,
         MatInputModule,
         MatSelectModule,
+        MatMenuModule,
         MatTabGroup,
         MatTab,
         CdkDrag,
@@ -63,9 +69,9 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
     private storyArcsStore = inject(StoryArcsStore);
     private publishersStore = inject(PublishersStore);
     private booksApi = inject(BooksApiService);
-    private comicVineService = inject(ComicVineService);
     private settingsStore = inject(SettingsStore);
     private dialog = inject(MatDialog);
+    private searchProviders = inject(StoryArcSearchProviderRegistry);
     private dialogRef = inject(MatDialogRef<StoryArcFormComponent>);
     private formBuilder = inject(NonNullableFormBuilder);
     protected storyArc = inject<StoryArc>(MAT_DIALOG_DATA, {
@@ -113,57 +119,70 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
         this.form.controls.publisherId.setValue(publisherId);
     }
 
-    protected async scan() {
+    protected async scan(providerKey: string) {
         const name = this.form.controls.name.value;
         if (!name) {
             return;
         }
 
-        const ref = this.dialog.open(StoryArcSearchResultsComponent, {
-            data: name,
-            minWidth: 800,
-        });
-        const selected = await firstValueFrom(ref.afterClosed());
-        if (!selected) {
+        const provider = this.searchProviders.get(providerKey);
+        if (!provider) {
             return;
         }
 
-        const details = await this.comicVineService.getStoryArc(selected.id);
-        await this.applyApiDetails(details);
+        const ref = this.dialog.open(StoryArcSearchResultsComponent, {
+            data: { search: name, provider },
+            minWidth: 800,
+        });
+        const selected =
+            await firstValueFrom(ref.afterClosed()) as
+                | {
+                      result: StoryArcSearchResult;
+                      details: StoryArcSearchDetails;
+                  }
+                | undefined;
+        if (!selected) {
+            return;
+        }
+        await this.applySearchDetails(selected.details);
     }
 
-    private async applyApiDetails(details: {
-        name: string;
-        description?: string;
-        deck?: string;
-        publisher?: { id: number; name: string; apiUrl: string; siteUrl: string };
-        issues?: { id: number; name: string }[];
-        image: { originalUrl: string };
-    }) {
+    private async applySearchDetails(details: StoryArcSearchDetails) {
         let publisherId = this.form.controls.publisherId.value;
         if (details.publisher) {
             const existing = this.publishersStore.findPublisher(
-                details.publisher.id,
+                details.publisher.id || undefined,
                 details.publisher.name,
             );
             publisherId =
                 existing?.id ??
                 (await this.publishersStore.addPublisher({
                     name: details.publisher.name,
-                    externalId: details.publisher.id,
-                    externalUrl: details.publisher.siteUrl,
+                    externalId:
+                        details.publisher.id || undefined,
+                    externalUrl: details.publisher.externalUrl,
                 }));
         }
 
-        this.form.patchValue({
-            name: details.name,
-            description: details.deck ?? details.description ?? '',
-            publisherId,
-        });
+        const patch: {
+            name?: string;
+            description?: string;
+            publisherId?: number;
+        } = {};
+        if (details.name) {
+            patch.name = details.name;
+        }
+        if (details.description != null) {
+            patch.description = details.description;
+        }
+        if (publisherId != null) {
+            patch.publisherId = publisherId;
+        }
+        this.form.patchValue(patch);
 
-        if (details.image.originalUrl) {
+        if (details.imageUrl) {
             try {
-                const response = await fetch(details.image.originalUrl);
+                const response = await fetch(details.imageUrl);
                 if (response.ok) {
                     this.setImage(await response.blob());
                 }
@@ -172,7 +191,7 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
             }
         }
 
-        const issueIds = (details.issues ?? []).map((issue) => issue.id);
+        const issueIds = details.issues.map((issue) => issue.id);
         const existingBooks =
             await this.booksApi.selectByExternalIds(issueIds);
         const booksByExternalId = new Map(
@@ -187,12 +206,17 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
         const orderedBookIds = orderedExistingBooks.map((book) => book.id);
         this.bookIds.set(orderedBookIds);
 
-        const missing = (details.issues ?? []).filter(
+        const missing = details.issues.filter(
             (issue) =>
                 !existingBooks.some(
                     (book) => book.externalId === issue.id,
                 ),
-        );
+        ).map((issue) => ({
+            id: issue.id,
+            name: issue.name,
+            apiUrl: '',
+            siteUrl: '',
+        }));
 
         if (missing.length) {
             await this.dialog.open(MissingStoryArcBooksComponent, {

@@ -4,7 +4,7 @@
     cdkDragRootElement=".cdk-overlay-pane"
     cdkDragHandle
 >
-    Search for: {{ initialSearch }}
+    {{ providerName }}: {{ initialSearch }}
 </h2>
 <mat-dialog-content>
     <div class="story-arc-search__container">
@@ -25,7 +25,7 @@
                 </ng-container>
                 <ng-container matColumnDef="publisher">
                     <th mat-header-cell *matHeaderCellDef>Publisher</th>
-                    <td mat-cell *matCellDef="let item">{{ item.publisher?.name ?? '-' }}</td>
+                    <td mat-cell *matCellDef="let item">{{ item.publisher ?? '-' }}</td>
                 </ng-container>
                 <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
                 <tr
@@ -38,7 +38,9 @@
         </div>
         <div class="story-arc-search__preview">
             @if (selectedItem(); as item) {
-                <img [attr.src]="item.image.mediumUrl" />
+                @if (item.imageUrl) {
+                    <img [attr.src]="item.imageUrl" />
+                }
             }
         </div>
     </div>

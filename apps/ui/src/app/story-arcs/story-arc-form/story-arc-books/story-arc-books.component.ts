@@ -1,6 +1,9 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import { OverlayModule } from '@angular/cdk/overlay';
+import { ElementRef } from '@angular/core';
 import {
     Component,
+    computed,
     effect,
     inject,
     input,
@@ -36,6 +39,7 @@ import { MessagingService } from '../../../core/messaging/messaging.service';
         MatFormFieldModule,
         ReactiveFormsModule,
         MatSelectModule,
+        OverlayModule,
     ],
 })
 export class StoryArcBooksComponent implements OnInit {
@@ -56,6 +60,20 @@ export class StoryArcBooksComponent implements OnInit {
     protected seriesControl = new FormControl<string>('');
     protected seriesFilter = signal('');
     protected filteredSeriesOptions = signal<string[]>([]);
+    protected positionOpen = signal(false);
+    protected positionOrigin = signal<ElementRef>(
+        new ElementRef(document.body),
+    );
+    protected positionOptions = signal<number[]>([]);
+    protected positionBook = signal<Book | undefined>(undefined);
+    protected positionIndex = computed(() => {
+        const book = this.positionBook();
+        if (!book) {
+            return 1;
+        }
+        const index = this.books().findIndex((item) => item.id === book.id);
+        return index >= 0 ? index + 1 : 1;
+    });
     private previousPublisherId: number | undefined;
     private bookLoadSequence = 0;
 
@@ -219,6 +237,51 @@ export class StoryArcBooksComponent implements OnInit {
         moveItemInArray(reordered, event.previousIndex, event.currentIndex);
         this.books.set(reordered);
         this.bookIds.set(reordered.map((book) => book.id));
+    }
+
+    protected openPositionSelector(event: MouseEvent, book: Book) {
+        event.stopPropagation();
+        this.positionBook.set(book);
+        this.positionOrigin.set(
+            new ElementRef(event.currentTarget as HTMLElement),
+        );
+        this.positionOptions.set(
+            Array.from({ length: this.books().length }, (_, index) => index + 1),
+        );
+        this.positionOpen.set(true);
+    }
+
+    protected closePositionSelector() {
+        this.positionOpen.set(false);
+    }
+
+    protected moveToPosition(position: number) {
+        const book = this.positionBook();
+        if (!book) {
+            return;
+        }
+
+        const reordered = [...this.books()];
+        const currentIndex = reordered.findIndex((item) => item.id === book.id);
+        if (currentIndex < 0) {
+            return;
+        }
+
+        const targetIndex = Math.max(
+            0,
+            Math.min(position - 1, reordered.length - 1),
+        );
+        moveItemInArray(reordered, currentIndex, targetIndex);
+        this.books.set(reordered);
+        this.bookIds.set(reordered.map((item) => item.id));
+        this.positionOpen.set(false);
+
+        setTimeout(() => {
+            const row = document.querySelector(
+                `[data-story-arc-book-id="${book.id}"]`,
+            );
+            row?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
     }
 
     protected formatBook(book: Book) {

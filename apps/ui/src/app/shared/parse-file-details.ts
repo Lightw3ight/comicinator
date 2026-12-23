@@ -6,7 +6,7 @@ export interface ParsedFileDetails {
     year?: string;
 }
 
-const FILE_NAME_RX = /^(.*?) (\d{1,3}).*?\((\d{4})\)/;
+const FILE_NAME_RX = /^(.*?) (\d{1,3})(?:.*?\((\d{4})\))?/;
 
 export function parseFileDetails(filePath: string): ParsedFileDetails {
     filePath = filePath.replaceAll('/', '\\');

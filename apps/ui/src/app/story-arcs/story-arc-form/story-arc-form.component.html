@@ -52,12 +52,20 @@
                                     mat-icon-button
                                     type="button"
                                     title="Search ComicVine"
-                                    (click)="scan()"
+                                    [matMenuTriggerFor]="storyArcSearchMenu"
                                 >
                                     <mat-icon>search</mat-icon>
                                 </button>
                             }
                         </mat-form-field>
+                        <mat-menu #storyArcSearchMenu="matMenu">
+                            <button mat-menu-item (click)="scan('comic-vine')">
+                                ComicVine
+                            </button>
+                            <button mat-menu-item (click)="scan('cbl')">
+                                CBL Reading Lists
+                            </button>
+                        </mat-menu>
 
                         <mat-form-field subscriptSizing="dynamic">
                             <mat-label>Publisher</mat-label>

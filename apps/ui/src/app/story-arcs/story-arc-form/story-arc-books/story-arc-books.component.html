@@ -65,24 +65,38 @@
     cdkDropList
     (cdkDropListDropped)="reorder($event)"
 >
-    <div class="story-arc-books__header">
+    <div class="story-arc-books__row story-arc-books__header">
         <span></span>
+        <span>#</span>
         <span>Name</span>
         <span>Volume</span>
-        <span>Issue</span>
+        <span class="text-right">Issue</span>
         <span></span>
     </div>
-    @for (book of books(); track book.id) {
-        <div class="story-arc-books__item" cdkDrag>
+    @for (book of books(); track book.id; let index = $index) {
+        <div
+            class="story-arc-books__row story-arc-books__item"
+            cdkDrag
+            [attr.data-story-arc-book-id]="book.id"
+        >
             <mat-icon class="story-arc-books__drag" cdkDragHandle>
                 drag_handle
             </mat-icon>
+            <span class="story-arc-books__position">{{ index + 1 }}</span>
             <span class="story-arc-books__name">{{
                 book.series ?? book.title
             }}</span>
             <span>{{ book.volume ?? '-' }}</span>
             <span>{{ book.number ?? '-' }}</span>
             <div class="story-arc-books__item-remove">
+                <button
+                    mat-icon-button
+                    type="button"
+                    title="Change position"
+                    (click)="openPositionSelector($event, book)"
+                >
+                    <mat-icon>format_list_numbered</mat-icon>
+                </button>
                 <button
                     mat-icon-button
                     type="button"
@@ -95,3 +109,27 @@
         </div>
     }
 </div>
+
+<ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOpen]="positionOpen()"
+    [cdkConnectedOverlayOrigin]="positionOrigin()"
+    [cdkConnectedOverlayHasBackdrop]="true"
+    (backdropClick)="closePositionSelector()"
+    (detach)="closePositionSelector()"
+>
+    <mat-form-field
+        class="story-arc-books__position-panel"
+        subscriptSizing="dynamic"
+    >
+        <mat-label>Position</mat-label>
+        <mat-select
+            [value]="positionIndex()"
+            (selectionChange)="moveToPosition($event.value)"
+        >
+            @for (position of positionOptions(); track position) {
+                <mat-option [value]="position">{{ position }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+</ng-template>
