@@ -1,5 +1,4 @@
 import { app, BrowserWindow, ipcMain, net, protocol, shell } from 'electron';
-import { fileTypeFromBuffer } from 'file-type';
 import path from 'path';
 import { NO_IMAGE_PATH, THUMB_CACHE_PATH, ICO_PATH } from './app-paths';
 import { BookController } from './data/book/book-controller';
@@ -147,6 +146,7 @@ async function handleEntityImageRequest(
 ) {
     if (buffer) {
         // Detect file type dynamically
+        const { fileTypeFromBuffer } = await import('file-type');
         const fileType = await fileTypeFromBuffer(buffer);
         const mimeType = fileType ? fileType.mime : 'application/octet-stream'; // Default to binary if unknown
 
