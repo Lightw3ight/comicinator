@@ -80,6 +80,19 @@
     }
 }
 
+.book-item__essential-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    color: black;
+    font-size: 10px;
+    background-color: #febd11;
+    border: 2px solid black;
+    padding: 2px 4px;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+}
+
 .book-item__details {
     padding: 8px;
     background-color: black;

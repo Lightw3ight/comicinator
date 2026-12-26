@@ -5,6 +5,7 @@ import { Book } from '../../models/book.interface';
 import { SortDirection } from '../../models/sort-direction.type';
 import { SelectOptions } from '../select-options.interface';
 import { FieldFilter } from '../field-filter.interface';
+import { StoryArcBook } from '../../models/story-arc-book.interface';
 
 @Injectable({ providedIn: 'root' })
 export class BooksApiService {
@@ -156,8 +157,8 @@ export class BooksApiService {
         return await this.electron.run<Book[]>('bookSelectByTeam', teamId);
     }
 
-    public async selectByStoryArc(storyArcId: number): Promise<Book[]> {
-        return await this.electron.run<Book[]>(
+    public async selectByStoryArc(storyArcId: number): Promise<StoryArcBook[]> {
+        return await this.electron.run<StoryArcBook[]>(
             'bookSelectByStoryArc',
             storyArcId,
         );

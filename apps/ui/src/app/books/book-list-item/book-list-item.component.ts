@@ -1,4 +1,11 @@
-import { Component, computed, inject, input, Signal } from '@angular/core';
+import {
+    booleanAttribute,
+    Component,
+    computed,
+    inject,
+    input,
+    Signal,
+} from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
@@ -29,6 +36,7 @@ export class BookListItemComponent {
     public readonly bookId = input<number>();
     public readonly dimReadBooks = input(false);
     public readonly storyArcId = input<number>();
+    public readonly essential = input(false, { transform: booleanAttribute });
 
     protected thumbSrc = this.computeThumbSrc();
     protected bookData = this.computeBookData();
@@ -42,10 +50,7 @@ export class BookListItemComponent {
 
     protected onViewClick(args: MouseEvent) {
         args.stopPropagation();
-        this.bookViewer.openBook(
-            this.bookData()!,
-            this.storyArcId(),
-        );
+        this.bookViewer.openBook(this.bookData()!, this.storyArcId());
     }
 
     protected onEditClick(args: MouseEvent) {

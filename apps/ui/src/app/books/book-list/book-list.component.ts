@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Book } from '../../core/models/book.interface';
+import { StoryArcBook } from '../../core/models/story-arc-book.interface';
 import { ThumbListItemTemplateDirective } from '../../shared/virtual-thumb-list/thumb-list-item-template.directive';
 import { VirtualThumbListComponent } from '../../shared/virtual-thumb-list/virtual-thumb-list.component';
 import { BookListItemComponent } from './../book-list-item/book-list-item.component';
@@ -26,7 +27,7 @@ import { ElectronService } from '../../core/electron.service';
 export class BookListComponent implements OnDestroy {
     private electron = inject(ElectronService);
 
-    public books = input.required<Book[]>();
+    public books = input.required<StoryArcBook[] | Book[]>();
     public dimReadBooks = input(false, { transform: booleanAttribute });
     public storyArcId = input<number>();
 

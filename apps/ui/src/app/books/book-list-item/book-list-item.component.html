@@ -2,6 +2,12 @@
     @if (!bookState()?.complete) {
         <div class="book-item__complete-indicator" title="Unread"></div>
     }
+
+    @if (essential()) {
+        <div class="book-item__essential-indicator" title="Essential">
+            Essential
+        </div>
+    }
 </div>
 
 @if (bookData().number != null) {

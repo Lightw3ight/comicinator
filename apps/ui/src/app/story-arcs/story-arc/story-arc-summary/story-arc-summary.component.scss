@@ -1,0 +1,58 @@
+:host {
+    display: block;
+}
+
+.story-arc-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.story-arc-summary--no-essential {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+}
+
+.story-arc-summary__card {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #111;
+    box-shadow: 8px 8px 0 #111;
+    color: white;
+    text-align: center;
+    font-family: 'Bangers', system-ui;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #111;
+}
+
+.story-arc-summary__card--issues {
+    background: #c91f24;
+}
+
+.story-arc-summary__card--essential {
+    background: #f2a900;
+    color: #111;
+    text-shadow: none;
+}
+
+.story-arc-summary__card--progress {
+    background: #159447;
+}
+
+.story-arc-summary__title {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.story-arc-summary__value {
+    font-size: 64px;
+    line-height: 1.05;
+}
+
+.story-arc-summary__subtitle {
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 1px;
+}

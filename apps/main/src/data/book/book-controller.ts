@@ -232,9 +232,20 @@ export class BookController {
             results.map((book) => [book.id, book.get({ plain: true })]),
         );
 
+        const essentialByBookId = new Map(
+            links.map((link) => [link.bookId, link.essential]),
+        );
         return bookIds
-            .map((bookId) => booksById.get(bookId))
-            .filter((book): book is Book => book != null);
+            .map((bookId) => {
+                const book = booksById.get(bookId);
+                return book
+                    ? {
+                          ...book,
+                          essential: essentialByBookId.get(bookId) ?? false,
+                      }
+                    : undefined;
+            })
+            .filter((book) => book != null);
     }
 
     public static async selectGroupedCount(

@@ -1,5 +1,12 @@
 @if (storyArc(); as arc) {
     <cbx-page-header [title]="arc.name">
+        <mat-slide-toggle
+            labelPosition="before"
+            [checked]="essentialOnly()"
+            (change)="setEssentialOnly($event)"
+        >
+            Essential issues only
+        </mat-slide-toggle>
         <button
             mat-icon-button
             (click)="deleteStoryArc()"
@@ -14,11 +21,12 @@
 
     <div class="story-arc__details">
         <p>{{ arc.description ?? 'No Description' }}</p>
+        <cbx-story-arc-summary [books]="books()" />
     </div>
 
     <div class="story-arc__lists">
         <cbx-book-list
-            [books]="books()"
+            [books]="visibleBooks()"
             dimReadBooks
             [storyArcId]="storyArc()?.id"
         />

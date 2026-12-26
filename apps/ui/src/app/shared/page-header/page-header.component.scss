@@ -17,4 +17,6 @@ h1 {
 
 .page-header__actions {
     white-space: nowrap;
+    display: flex;
+    align-items: center;
 }

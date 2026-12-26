@@ -5,11 +5,13 @@ import {
     inject,
     input,
     numberAttribute,
+    signal,
     untracked,
 } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
+import { MatSlideToggle, MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { BookListComponent } from '../../books/book-list/book-list.component';
@@ -20,6 +22,7 @@ import { generateImagePath } from '../../shared/generate-image-path';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { StoryArcFormComponent } from '../story-arc-form/story-arc-form.component';
 import { StoryArcDetailsStore } from './store/story-arc-details.store';
+import { StoryArcSummaryComponent } from './story-arc-summary/story-arc-summary.component';
 
 @Component({
     selector: 'cbx-story-arc',
@@ -31,6 +34,8 @@ import { StoryArcDetailsStore } from './store/story-arc-details.store';
         PageHeaderComponent,
         MatIcon,
         MatIconButton,
+        MatSlideToggle,
+        StoryArcSummaryComponent,
     ],
 })
 export class StoryArcComponent {
@@ -47,6 +52,8 @@ export class StoryArcComponent {
     protected books = this.storyArcDetailsStore.books;
     protected publisher = this.computePublisher();
     protected imageUrl = this.computeImageUrl();
+    protected essentialOnly = signal(false);
+    protected visibleBooks = this.computeVisibleBooks();
 
     constructor() {
         effect(() => {
@@ -88,6 +95,18 @@ export class StoryArcComponent {
                 ? this.publishersStore.entityMap()[publisherId]?.name
                 : undefined;
         });
+    }
+
+    protected setEssentialOnly(event: MatSlideToggleChange) {
+        this.essentialOnly.set(event.checked);
+    }
+
+    private computeVisibleBooks() {
+        return computed(() =>
+            this.essentialOnly()
+                ? this.books().filter((book) => book.essential)
+                : this.books(),
+        );
     }
 
     private computeImageUrl() {

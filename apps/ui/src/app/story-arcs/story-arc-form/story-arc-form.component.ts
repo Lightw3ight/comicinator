@@ -83,6 +83,7 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
     protected imageBlob = signal<Blob | undefined>(undefined);
     protected form = this.createForm();
     protected bookIds = signal<number[]>([]);
+    protected essentialBookIds = signal<number[]>([]);
     protected showSearch = computed(
         () => !!this.settingsStore.settings.apiKey(),
     );
@@ -115,7 +116,6 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
     }
 
     protected publisherChanged(publisherId: number | undefined) {
-        this.bookIds.set([]);
         this.form.controls.publisherId.setValue(publisherId);
     }
 
@@ -134,13 +134,12 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
             data: { search: name, provider },
             minWidth: 800,
         });
-        const selected =
-            await firstValueFrom(ref.afterClosed()) as
-                | {
-                      result: StoryArcSearchResult;
-                      details: StoryArcSearchDetails;
-                  }
-                | undefined;
+        const selected = (await firstValueFrom(ref.afterClosed())) as
+            | {
+                  result: StoryArcSearchResult;
+                  details: StoryArcSearchDetails;
+              }
+            | undefined;
         if (!selected) {
             return;
         }
@@ -158,8 +157,7 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
                 existing?.id ??
                 (await this.publishersStore.addPublisher({
                     name: details.publisher.name,
-                    externalId:
-                        details.publisher.id || undefined,
+                    externalId: details.publisher.id || undefined,
                     externalUrl: details.publisher.externalUrl,
                 }));
         }
@@ -192,37 +190,38 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
         }
 
         const issueIds = details.issues.map((issue) => issue.id);
-        const existingBooks =
-            await this.booksApi.selectByExternalIds(issueIds);
+        const existingBooks = await this.booksApi.selectByExternalIds(issueIds);
         const booksByExternalId = new Map(
             existingBooks.map((book) => [book.externalId, book]),
         );
         const orderedExistingBooks = issueIds
             .map((issueId) => booksByExternalId.get(issueId))
             .filter(
-                (book): book is (typeof existingBooks)[number] =>
-                    book != null,
+                (book): book is (typeof existingBooks)[number] => book != null,
             );
         const orderedBookIds = orderedExistingBooks.map((book) => book.id);
         this.bookIds.set(orderedBookIds);
 
-        const missing = details.issues.filter(
-            (issue) =>
-                !existingBooks.some(
-                    (book) => book.externalId === issue.id,
-                ),
-        ).map((issue) => ({
-            id: issue.id,
-            name: issue.name,
-            apiUrl: '',
-            siteUrl: '',
-        }));
+        const missing = details.issues
+            .filter(
+                (issue) =>
+                    !existingBooks.some((book) => book.externalId === issue.id),
+            )
+            .map((issue) => ({
+                id: issue.id,
+                name: issue.name,
+                apiUrl: '',
+                siteUrl: '',
+            }));
 
         if (missing.length) {
-            await this.dialog.open(MissingStoryArcBooksComponent, {
-                data: missing,
-                minWidth: 500,
-            }).afterClosed().toPromise();
+            await this.dialog
+                .open(MissingStoryArcBooksComponent, {
+                    data: missing,
+                    minWidth: 500,
+                })
+                .afterClosed()
+                .toPromise();
         }
 
         await new Promise((resolve) => setTimeout(resolve));
@@ -241,12 +240,14 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
                 formValue,
                 this.imageBlob(),
                 this.bookIds(),
+                this.essentialBookIds(),
             );
         } else {
             await this.storyArcsStore.createStoryArc(
                 formValue,
                 this.imageBlob(),
                 this.bookIds(),
+                this.essentialBookIds(),
             );
         }
 

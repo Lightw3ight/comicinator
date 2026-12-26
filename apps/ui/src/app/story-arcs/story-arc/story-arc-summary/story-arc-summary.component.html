@@ -1,0 +1,27 @@
+<section
+    class="story-arc-summary"
+    [class.story-arc-summary--no-essential]="essentialCount() === 0"
+    aria-label="Story arc summary"
+>
+    <div class="story-arc-summary__card story-arc-summary__card--issues">
+        <span class="story-arc-summary__title">ISSUES</span>
+        <strong class="story-arc-summary__value">{{ books().length }}</strong>
+        <span class="story-arc-summary__subtitle">IN THIS ORDER</span>
+    </div>
+
+    @if (essentialCount() > 0) {
+        <div class="story-arc-summary__card story-arc-summary__card--essential">
+            <span class="story-arc-summary__title">ESSENTIAL</span>
+            <strong class="story-arc-summary__value">{{ essentialCount() }}</strong>
+            <span class="story-arc-summary__subtitle">MUST-READ ISSUES</span>
+        </div>
+    }
+
+    <div class="story-arc-summary__card story-arc-summary__card--progress">
+        <span class="story-arc-summary__title">YOUR PROGRESS</span>
+        <strong class="story-arc-summary__value">{{ progress() }}%</strong>
+        <span class="story-arc-summary__subtitle">
+            {{ readCount() }} OF {{ books().length }} READ
+        </span>
+    </div>
+</section>

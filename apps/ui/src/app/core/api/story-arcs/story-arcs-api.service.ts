@@ -49,6 +49,19 @@ export class StoryArcsApiService {
         );
     }
 
+    public async setEssential(
+        storyArcId: number,
+        bookId: number,
+        essential: boolean,
+    ) {
+        await this.electron.run(
+            'arcSetEssential',
+            storyArcId,
+            bookId,
+            essential,
+        );
+    }
+
     public async selectImage(storyArcId: number): Promise<Blob | undefined> {
         const img = await this.electron.run<ArrayBuffer>(
             'arcSelectImage',
@@ -70,6 +83,7 @@ export class StoryArcsApiService {
         storyArc: Omit<StoryArc, 'id' | 'dateAdded'>,
         imageBlob: Blob | undefined,
         bookIds: number[],
+        essentialBookIds: number[] = [],
     ) {
         const img = await this.blobToArray(imageBlob);
         return await this.electron.run<StoryArc>(
@@ -77,6 +91,7 @@ export class StoryArcsApiService {
             storyArc,
             img,
             bookIds,
+            essentialBookIds,
         );
     }
 
@@ -85,6 +100,7 @@ export class StoryArcsApiService {
         storyArc: Partial<StoryArc>,
         imageBlob: Blob | undefined,
         bookIds: number[],
+        essentialBookIds: number[] = [],
     ) {
         const img = await this.blobToArray(imageBlob);
         return await this.electron.run<StoryArc>(
@@ -93,6 +109,7 @@ export class StoryArcsApiService {
             storyArc,
             img,
             bookIds,
+            essentialBookIds,
         );
     }
 

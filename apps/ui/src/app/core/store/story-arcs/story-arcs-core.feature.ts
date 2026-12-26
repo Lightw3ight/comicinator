@@ -145,6 +145,13 @@ export function withStoryArcsCoreFeature() {
                 async addBook(storyArcId: number, bookId: number) {
                     return await api.addBook(storyArcId, bookId);
                 },
+                async setEssential(
+                    storyArcId: number,
+                    bookId: number,
+                    essential: boolean,
+                ) {
+                    await api.setEssential(storyArcId, bookId, essential);
+                },
                 async loadAll() {
                     const items = await api.selectMany(
                         undefined,
@@ -160,11 +167,13 @@ export function withStoryArcsCoreFeature() {
                     storyArc: Omit<StoryArc, 'id' | 'dateAdded'>,
                     image: Blob | undefined,
                     bookIds: number[] = [],
+                    essentialBookIds: number[] = [],
                 ) {
                     const created = await api.create(
                         storyArc,
                         image,
                         bookIds,
+                        essentialBookIds,
                     );
                     patchState(store, addEntity(created));
                     await this.resetPageData();
@@ -175,12 +184,14 @@ export function withStoryArcsCoreFeature() {
                     storyArc: Partial<StoryArc>,
                     image: Blob | undefined,
                     bookIds: number[] = [],
+                    essentialBookIds: number[] = [],
                 ) {
                     const updated = await api.update(
                         id,
                         storyArc,
                         image,
                         bookIds,
+                        essentialBookIds,
                     );
                     patchState(
                         store,

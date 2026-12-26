@@ -71,6 +71,7 @@
         <span>Name</span>
         <span>Volume</span>
         <span class="text-right">Issue</span>
+        <span class="text-right">Essential</span>
         <span></span>
     </div>
     @for (book of books(); track book.id; let index = $index) {
@@ -88,6 +89,13 @@
             }}</span>
             <span>{{ book.volume ?? '-' }}</span>
             <span>{{ book.number ?? '-' }}</span>
+            <div class="story-arc-books__essential">
+                <mat-slide-toggle
+                    [checked]="essentialBookIds().includes(book.id)"
+                    (change)="setEssential(book.id, $event)"
+                    aria-label="Essential reading"
+                />
+            </div>
             <div class="story-arc-books__item-remove">
                 <button
                     mat-icon-button

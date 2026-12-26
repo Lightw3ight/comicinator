@@ -28,7 +28,7 @@
 
 .story-arc-books__row {
     display: grid;
-    grid-template-columns: 40px 40px auto 72px 40px 80px;
+    grid-template-columns: 40px 40px auto 72px 40px 88px 96px;
     min-height: 48px;
     align-items: center;
     gap: 8px;
@@ -57,6 +57,12 @@
 .story-arc-books__item-remove {
     display: flex;
     justify-content: flex-end;
+}
+
+.story-arc-books__essential {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 8px;
 }
 
 .story-arc-books__position-panel {

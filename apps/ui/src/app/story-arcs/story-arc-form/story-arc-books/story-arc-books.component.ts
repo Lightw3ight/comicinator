@@ -1,4 +1,9 @@
-import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import {
+    CdkDrag,
+    CdkDragDrop,
+    CdkDropList,
+    moveItemInArray,
+} from '@angular/cdk/drag-drop';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ElementRef } from '@angular/core';
 import {
@@ -21,9 +26,14 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
+import {
+    MatSlideToggle,
+    MatSlideToggleChange,
+} from '@angular/material/slide-toggle';
 import { BooksApiService } from '../../../core/api/books/books-api.service';
 import { Book } from '../../../core/models/book.interface';
 import { MessagingService } from '../../../core/messaging/messaging.service';
+import { StoryArcBook } from '../../../core/models/story-arc-book.interface';
 
 @Component({
     selector: 'cbx-story-arc-books',
@@ -39,18 +49,19 @@ import { MessagingService } from '../../../core/messaging/messaging.service';
         MatFormFieldModule,
         ReactiveFormsModule,
         MatSelectModule,
+        MatSlideToggle,
         OverlayModule,
     ],
 })
 export class StoryArcBooksComponent implements OnInit {
     private booksApi = inject(BooksApiService);
     private messaging = inject(MessagingService);
-
     public storyArcId = input<number>();
     public publisherId = input<number>();
     public bookIds = model.required<number[]>();
+    public essentialBookIds = model.required<number[]>();
 
-    protected books = signal<Book[]>([]);
+    protected books = signal<StoryArcBook[]>([]);
     protected seriesOptions = signal<string[]>([]);
     protected volumeOptions = signal<Array<number | string>>([]);
     protected issueOptions = signal<Book[]>([]);
@@ -111,8 +122,6 @@ export class StoryArcBooksComponent implements OnInit {
 
             if (this.previousPublisherId !== publisherId) {
                 this.previousPublisherId = publisherId;
-                this.books.set([]);
-                this.bookIds.set([]);
                 this.selectedSeries.set(undefined);
                 this.selectedVolume.set(undefined);
                 this.selectedIssue.set(undefined);
@@ -132,6 +141,9 @@ export class StoryArcBooksComponent implements OnInit {
             );
             this.books.set(books);
             this.bookIds.set(books.map((book) => book.id));
+            this.essentialBookIds.set(
+                books.filter((book) => book.essential).map((book) => book.id),
+            );
         }
     }
 
@@ -152,9 +164,9 @@ export class StoryArcBooksComponent implements OnInit {
                 .map((book) => book.volume)
                 .filter((volume) => volume != null),
         );
-        this.volumeOptions.set([...volumes].sort((a, b) =>
-            String(a).localeCompare(String(b)),
-        ));
+        this.volumeOptions.set(
+            [...volumes].sort((a, b) => String(a).localeCompare(String(b))),
+        );
     }
 
     protected selectSeries(event: MatAutocompleteSelectedEvent) {
@@ -177,9 +189,7 @@ export class StoryArcBooksComponent implements OnInit {
         this.issueOptions.set(
             seriesBooks
                 .filter((book) => String(book.volume) === String(volume))
-                .sort((a, b) =>
-                    Number(a.number ?? 0) - Number(b.number ?? 0),
-                ),
+                .sort((a, b) => Number(a.number ?? 0) - Number(b.number ?? 0)),
         );
     }
 
@@ -195,7 +205,10 @@ export class StoryArcBooksComponent implements OnInit {
             return;
         }
 
-        this.books.update((books) => [...books, issue]);
+        this.books.update((books) => [
+            ...books,
+            { ...issue, essential: false },
+        ]);
         this.bookIds.update((ids) => [...ids, issue.id]);
         this.resetSelection();
     }
@@ -227,9 +240,10 @@ export class StoryArcBooksComponent implements OnInit {
         this.books.update((books) =>
             books.filter((item) => item.id !== book.id),
         );
-        this.bookIds.update((ids) =>
+        this.essentialBookIds.update((ids) =>
             ids.filter((id) => id !== book.id),
         );
+        this.bookIds.update((ids) => ids.filter((id) => id !== book.id));
     }
 
     protected reorder(event: CdkDragDrop<Book[]>) {
@@ -239,6 +253,18 @@ export class StoryArcBooksComponent implements OnInit {
         this.bookIds.set(reordered.map((book) => book.id));
     }
 
+    protected setEssential(bookId: number, event: MatSlideToggleChange) {
+        if (event.checked) {
+            this.essentialBookIds.update((ids) =>
+                ids.includes(bookId) ? ids : [...ids, bookId],
+            );
+        } else {
+            this.essentialBookIds.update((ids) =>
+                ids.filter((id) => id !== bookId),
+            );
+        }
+    }
+
     protected openPositionSelector(event: MouseEvent, book: Book) {
         event.stopPropagation();
         this.positionBook.set(book);
@@ -246,7 +272,10 @@ export class StoryArcBooksComponent implements OnInit {
             new ElementRef(event.currentTarget as HTMLElement),
         );
         this.positionOptions.set(
-            Array.from({ length: this.books().length }, (_, index) => index + 1),
+            Array.from(
+                { length: this.books().length },
+                (_, index) => index + 1,
+            ),
         );
         this.positionOpen.set(true);
     }
@@ -306,7 +335,11 @@ export class StoryArcBooksComponent implements OnInit {
         this.books.set(
             ids
                 .map((id) => booksById.get(id))
-                .filter((book): book is Book => book != null),
+                .filter((book): book is Book => book != null)
+                .map((book) => ({
+                    ...book,
+                    essential: this.essentialBookIds().includes(book.id),
+                })),
         );
     }
 
@@ -316,14 +349,11 @@ export class StoryArcBooksComponent implements OnInit {
             this.filteredSeriesOptions.set([]);
             return;
         }
-        const series =
-            await this.booksApi.selectSeriesByPublisher(publisherId);
+        const series = await this.booksApi.selectSeriesByPublisher(publisherId);
         this.seriesOptions.set(series);
         const filter = this.seriesFilter();
         this.filteredSeriesOptions.set(
-            series.filter((item) =>
-                item.toLocaleLowerCase().includes(filter),
-            ),
+            series.filter((item) => item.toLocaleLowerCase().includes(filter)),
         );
     }
 

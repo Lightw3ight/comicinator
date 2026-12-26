@@ -7,7 +7,7 @@ import { StoryArc } from './story-arc';
 
 async function assignBooks(
     storyArcId: number,
-    bookIds: number[],
+    books: Array<{ bookId: number; essential: boolean }>,
     tx: Transaction,
 ) {
     await BookStoryArc.destroy({
@@ -15,9 +15,14 @@ async function assignBooks(
         transaction: tx,
     });
 
-    for (const [index, bookId] of bookIds.entries()) {
+    for (const [index, book] of books.entries()) {
         await BookStoryArc.create(
-            { bookId, storyArcId, order: index },
+            {
+                bookId: book.bookId,
+                storyArcId,
+                order: index,
+                essential: book.essential,
+            },
             { transaction: tx },
         );
     }
@@ -119,15 +124,28 @@ export class StoryArcController {
             storyArcId,
             bookId,
             order: (last?.order ?? -1) + 1,
+            essential: false,
         });
 
         return true;
+    }
+
+    public static async setEssential(
+        storyArcId: number,
+        bookId: number,
+        essential: boolean,
+    ) {
+        await BookStoryArc.update(
+            { essential },
+            { where: { storyArcId, bookId } },
+        );
     }
 
     public static async create(
         storyArc: Omit<StoryArc, 'id'>,
         image: Uint8Array | undefined,
         bookIds: number[],
+        essentialBookIds: number[] = [],
     ) {
         const tx = await db.transaction();
         const modelToSave: Partial<StoryArc> = {
@@ -141,7 +159,14 @@ export class StoryArcController {
             const newStoryArc = await StoryArc.create(modelToSave as any, {
                 transaction: tx,
             });
-            await assignBooks(newStoryArc.dataValues.id, bookIds, tx);
+            await assignBooks(
+                newStoryArc.dataValues.id,
+                bookIds.map((bookId) => ({
+                    bookId,
+                    essential: essentialBookIds.includes(bookId),
+                })),
+                tx,
+            );
             await tx.commit();
             return newStoryArc.dataValues;
         } catch (error) {
@@ -159,6 +184,7 @@ export class StoryArcController {
         storyArc: Partial<StoryArc>,
         image: Uint8Array | undefined,
         bookIds: number[],
+        essentialBookIds: number[] = [],
     ) {
         const tx = await db.transaction();
         const modelToSave: Partial<StoryArc> = {
@@ -172,7 +198,14 @@ export class StoryArcController {
                 where: { id },
                 transaction: tx,
             });
-            await assignBooks(id, bookIds, tx);
+            await assignBooks(
+                id,
+                bookIds.map((bookId) => ({
+                    bookId,
+                    essential: essentialBookIds.includes(bookId),
+                })),
+                tx,
+            );
             await tx.commit();
         } catch (error) {
             await tx.rollback();

@@ -80,6 +80,7 @@ const STORY_ARC_METHODS = [
     'selectImage',
     'selectByIds',
     'addBook',
+    'setEssential',
 ];
 
 const SERIES_METHODS = [

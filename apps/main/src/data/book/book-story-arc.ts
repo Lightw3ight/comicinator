@@ -15,6 +15,7 @@ class BookStoryArc extends Model<
     declare bookId: number;
     declare storyArcId: number;
     declare order: number;
+    declare essential: boolean;
 }
 
 BookStoryArc.init(
@@ -34,6 +35,11 @@ BookStoryArc.init(
         order: {
             type: DataTypes.INTEGER,
             allowNull: false,
+        },
+        essential: {
+            type: DataTypes.BOOLEAN,
+            allowNull: false,
+            defaultValue: false,
         },
     },
     {

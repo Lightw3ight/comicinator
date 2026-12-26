@@ -46,8 +46,11 @@ export function withBooksSearchFeature() {
                     return books;
                 },
                 async searchByStoryArc(storyArcId: number) {
-                    const books =
+                    const storyArcBooks =
                         await booksApiService.selectByStoryArc(storyArcId);
+                    const books = storyArcBooks.map(
+                        ({ essential: _essential, ...book }) => book,
+                    );
                     patchState(store, addEntities(books));
                     return books;
                 },
