@@ -1,4 +1,4 @@
-<form [formGroup]="form" (ngSubmit)="save()">
+<form (ngSubmit)="save()">
     <h2
         mat-dialog-title
         cdkDrag
@@ -45,8 +45,8 @@
                     <div class="story-arc-form__form-container">
                         <mat-form-field subscriptSizing="dynamic">
                             <mat-label>Name</mat-label>
-                            <input matInput formControlName="name" />
-                            @if (form.value.name && showSearch()) {
+                            <input matInput [formField]="form.name" />
+                            @if (form.name().value() && showSearch()) {
                                 <button
                                     matSuffix
                                     mat-icon-button
@@ -70,10 +70,7 @@
                         <mat-form-field subscriptSizing="dynamic">
                             <mat-label>Publisher</mat-label>
                             <mat-select
-                                formControlName="publisherId"
-                                (selectionChange)="
-                                    publisherChanged($event.value)
-                                "
+                                [formField]="form.publisherId"
                             >
                                 @for (
                                     publisher of publishers();
@@ -90,7 +87,7 @@
                             <mat-label>Description</mat-label>
                             <textarea
                                 matInput
-                                formControlName="description"
+                                [formField]="form.description"
                                 rows="10"
                             ></textarea>
                         </mat-form-field>
@@ -101,7 +98,7 @@
             <mat-tab label="Books">
                 <cbx-story-arc-books
                     [storyArcId]="$safeNavigationMigration(storyArc?.id)"
-                    [publisherId]="form.controls.publisherId.value"
+                    [publisherId]="form.publisherId().value() ?? undefined"
                     [(bookIds)]="bookIds"
                     [(essentialBookIds)]="essentialBookIds"
                 />

@@ -1,18 +1,13 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import {
-  Component,
-  computed,
-  inject,
-  OnDestroy,
-  OnInit,
-  signal,
-  ChangeDetectionStrategy
+    Component,
+    computed,
+    inject,
+    OnDestroy,
+    OnInit,
+    signal,
 } from '@angular/core';
-import {
-    NonNullableFormBuilder,
-    ReactiveFormsModule,
-    Validators,
-} from '@angular/forms';
+import { FormField, form, required } from '@angular/forms/signals';
 import { MatButtonModule, MatIconButton } from '@angular/material/button';
 import {
     MAT_DIALOG_DATA,
@@ -43,11 +38,16 @@ import {
     StoryArcSearchResult,
 } from './story-arc-search-provider.interface';
 
+export interface StoryArcFormModel {
+    name: string;
+    description: string;
+    publisherId: number | null;
+}
+
 @Component({
     selector: 'cbx-story-arc-form',
     templateUrl: 'story-arc-form.component.html',
     styleUrl: 'story-arc-form.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogTitle,
         MatDialogContent,
@@ -55,7 +55,7 @@ import {
         MatDialogClose,
         MatButtonModule,
         MatIconButton,
-        ReactiveFormsModule,
+        FormField,
         MatIcon,
         MatInputModule,
         MatSelectModule,
@@ -75,7 +75,6 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
     private dialog = inject(MatDialog);
     private searchProviders = inject(StoryArcSearchProviderRegistry);
     private dialogRef = inject(MatDialogRef<StoryArcFormComponent>);
-    private formBuilder = inject(NonNullableFormBuilder);
     protected storyArc = inject<StoryArc>(MAT_DIALOG_DATA, {
         optional: true,
     });
@@ -83,6 +82,11 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
     protected publishers = this.publishersStore.entities;
     protected imageUrl = signal<string | undefined>(undefined);
     protected imageBlob = signal<Blob | undefined>(undefined);
+    protected formModel = signal<StoryArcFormModel>({
+        name: '',
+        description: '',
+        publisherId: null,
+    });
     protected form = this.createForm();
     protected bookIds = signal<number[]>([]);
     protected essentialBookIds = signal<number[]>([]);
@@ -117,12 +121,8 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
         }
     }
 
-    protected publisherChanged(publisherId: number | undefined) {
-        this.form.controls.publisherId.setValue(publisherId);
-    }
-
     protected async scan(providerKey: string) {
-        const name = this.form.controls.name.value;
+        const name = this.form.name().value();
         if (!name) {
             return;
         }
@@ -149,7 +149,7 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
     }
 
     private async applySearchDetails(details: StoryArcSearchDetails) {
-        let publisherId = this.form.controls.publisherId.value;
+        let publisherId = this.form.publisherId().value();
         if (details.publisher) {
             const existing = this.publishersStore.findPublisher(
                 details.publisher.id || undefined,
@@ -164,21 +164,15 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
                 }));
         }
 
-        const patch: {
-            name?: string;
-            description?: string;
-            publisherId?: number;
-        } = {};
         if (details.name) {
-            patch.name = details.name;
+            this.form.name().value.set(details.name);
         }
         if (details.description != null) {
-            patch.description = details.description;
+            this.form.description().value.set(details.description);
         }
         if (publisherId != null) {
-            patch.publisherId = publisherId;
+            this.form.publisherId().value.set(publisherId);
         }
-        this.form.patchValue(patch);
 
         if (details.imageUrl) {
             try {
@@ -231,11 +225,15 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
     }
 
     protected async save() {
-        if (!this.form.valid) {
+        if (!this.form().valid()) {
             return;
         }
 
-        const formValue = this.form.getRawValue();
+        const modelValue = this.formModel();
+        const formValue = {
+            ...modelValue,
+            publisherId: modelValue.publisherId ?? undefined,
+        };
         if (this.storyArc) {
             await this.storyArcsStore.updateStoryArc(
                 this.storyArc.id,
@@ -270,17 +268,14 @@ export class StoryArcFormComponent implements OnInit, OnDestroy {
     }
 
     private createForm() {
-        const form = this.formBuilder.group({
-            name: ['', Validators.required],
-            description: [''],
-            publisherId: [undefined as number | undefined],
+        this.formModel.set({
+            name: this.storyArc?.name ?? '',
+            description: this.storyArc?.description ?? '',
+            publisherId: this.storyArc?.publisherId ?? null,
         });
 
-        if (this.storyArc) {
-            form.patchValue(this.storyArc);
-            form.markAsPristine();
-        }
-
-        return form;
+        return form(this.formModel, (schemaPath) => {
+            required(schemaPath.name);
+        });
     }
 }
