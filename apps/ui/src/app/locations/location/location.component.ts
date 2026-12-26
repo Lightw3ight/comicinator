@@ -1,12 +1,13 @@
 import {
-    Component,
-    computed,
-    effect,
-    inject,
-    input,
-    numberAttribute,
-    signal,
-    untracked,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  numberAttribute,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -27,6 +28,7 @@ import { LocationDetailsStore } from './store/location-details.store';
     templateUrl: 'location.component.html',
     styleUrl: 'location.component.scss',
     providers: [LocationDetailsStore],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         BookListComponent,
         MatTabsModule,

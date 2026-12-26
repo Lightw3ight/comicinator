@@ -1,11 +1,12 @@
 import {
-    Component,
-    computed,
-    effect,
-    inject,
-    signal,
-    untracked,
-    viewChild,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import {
@@ -40,6 +41,7 @@ const TOKEN_PADDING_RX = /^(\D+)(\d+)$/;
     selector: 'cbx-import-books',
     templateUrl: 'import-books.component.html',
     styleUrl: 'import-books.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatDialogTitle,

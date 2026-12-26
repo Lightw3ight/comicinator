@@ -1,11 +1,12 @@
 import {
-    Component,
-    effect,
-    inject,
-    input,
-    OnDestroy,
-    signal,
-    untracked,
+  Component,
+  effect,
+  inject,
+  input,
+  OnDestroy,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { BookListItemComponent } from '../book-list-item/book-list-item.component';
 
@@ -21,6 +22,7 @@ import { ElectronService } from '../../core/electron.service';
     selector: 'cbx-main-book-list',
     templateUrl: 'main-book-list.component.html',
     styleUrl: 'main-book-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         StreamingThumbListComponent,
         ThumbListItemTemplateDirective,

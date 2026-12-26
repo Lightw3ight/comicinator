@@ -1,10 +1,11 @@
 import {
-    Component,
-    effect,
-    inject,
-    input,
-    signal,
-    untracked,
+  Component,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { toObservable } from '@angular/core/rxjs-interop';
@@ -19,6 +20,7 @@ import { LocationListItemComponent } from '../location-list-item/location-list-i
     selector: 'cbx-main-location-list',
     templateUrl: 'main-location-list.component.html',
     styleUrl: 'main-location-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         StreamingThumbListComponent,
         ThumbListItemTemplateDirective,

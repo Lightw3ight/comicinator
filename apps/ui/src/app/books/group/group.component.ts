@@ -1,10 +1,11 @@
 import {
-    Component,
-    computed,
-    effect,
-    inject,
-    input,
-    untracked,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Book } from '../../core/models/book.interface';
 import { BookGroupStore } from '../../core/store/book-group/book-group.store';
@@ -21,6 +22,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     selector: 'cbx-group',
     templateUrl: 'group.component.html',
     styleUrl: 'group.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [BookListComponent, PageHeaderComponent, MatIcon, MatIconButton],
 })
 export class GroupComponent {

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckbox } from '@angular/material/checkbox';
 import {
@@ -13,6 +13,7 @@ import { MessageDialogOptions } from '../message-dialog-options.interface';
 @Component({
     selector: 'cbx-message-dialog',
     templateUrl: 'message-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogTitle,
         MatDialogContent,

@@ -48,3 +48,8 @@ out
 
 # App data for running in debug mode
 debug-data
+.claude/worktrees
+.claude/settings.local.json
+.nx/polygraph
+.nx/self-healing
+.nx/migrate-runs

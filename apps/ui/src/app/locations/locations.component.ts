@@ -1,4 +1,4 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -16,6 +16,7 @@ import { MainLocationListComponent } from './main-location-list/main-location-li
     selector: 'cbx-locations',
     templateUrl: 'locations.component.html',
     styleUrl: 'locations.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         PageHeaderComponent,
         MatIcon,

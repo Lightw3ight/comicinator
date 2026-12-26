@@ -1,11 +1,12 @@
 import {
-    Component,
-    computed,
-    effect,
-    inject,
-    model,
-    signal,
-    untracked,
+  Component,
+  computed,
+  effect,
+  inject,
+  model,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -25,6 +26,7 @@ import { LocationSelectorItemComponent } from './location-selector-item/location
     selector: 'cbx-location-selector',
     templateUrl: 'location-selector.component.html',
     styleUrl: 'location-selector.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         LocationSelectorItemComponent,
         MatInputModule,

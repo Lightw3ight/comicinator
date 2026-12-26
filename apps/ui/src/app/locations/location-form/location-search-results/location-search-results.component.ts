@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, effect, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComicVineService } from '../../../core/api/comic-vine/comic-vine-api.service';
 
 import {
@@ -22,6 +22,7 @@ import { LocationSearchItem } from './location-search-item.interface';
     selector: 'cbx-location-search-results',
     templateUrl: 'location-search-results.component.html',
     styleUrl: 'location-search-results.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogActions,
         MatDialogClose,

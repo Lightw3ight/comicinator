@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, effect, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import {
     MAT_DIALOG_DATA,
     MatDialog,
@@ -30,6 +30,7 @@ import { parseFileDetails } from '../../../shared/parse-file-details';
     selector: 'cbx-book-search-results',
     templateUrl: 'book-search-results.component.html',
     styleUrl: 'book-search-results.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogActions,
         MatDialogClose,

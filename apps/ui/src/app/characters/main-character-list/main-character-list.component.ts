@@ -1,10 +1,11 @@
 import {
-    Component,
-    effect,
-    inject,
-    input,
-    signal,
-    untracked,
+  Component,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { toObservable } from '@angular/core/rxjs-interop';
@@ -19,6 +20,7 @@ import { CharacterListItemComponent } from '../character-list-item/character-lis
     selector: 'cbx-main-character-list',
     templateUrl: 'main-character-list.component.html',
     styleUrl: 'main-character-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         StreamingThumbListComponent,
         ThumbListItemTemplateDirective,

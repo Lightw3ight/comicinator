@@ -28,7 +28,7 @@
         <cbx-book-list
             [books]="visibleBooks()"
             dimReadBooks
-            [storyArcId]="storyArc()?.id"
+            [storyArcId]="$safeNavigationMigration(storyArc()?.id)"
         />
     </div>
 }

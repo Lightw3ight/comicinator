@@ -1,13 +1,14 @@
 import {
-    Component,
-    computed,
-    effect,
-    inject,
-    input,
-    numberAttribute,
-    Signal,
-    signal,
-    untracked,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  numberAttribute,
+  Signal,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
     MatButtonModule,
@@ -49,6 +50,7 @@ export const FIT_KEY = 'image-viewer-fit';
     templateUrl: 'book.component.html',
     styleUrl: 'book.component.scss',
     providers: [BookDetailsStore],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatProgressBarModule,
         MatIconButton,

@@ -1,5 +1,5 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import {
@@ -22,6 +22,7 @@ import { ScanResultsComponent } from './scan-results/scan-results.component';
     selector: 'cbx-library-scanner',
     templateUrl: 'library-scanner.component.html',
     styleUrl: 'library-scanner.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatDialogTitle,

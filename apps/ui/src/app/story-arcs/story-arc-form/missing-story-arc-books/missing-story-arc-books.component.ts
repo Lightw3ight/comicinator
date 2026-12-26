@@ -1,5 +1,5 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import {
     MAT_DIALOG_DATA,
@@ -15,6 +15,7 @@ import { ItemBase } from '../../../core/api/comic-vine/models/item-base.interfac
 @Component({
     selector: 'cbx-missing-story-arc-books',
     templateUrl: 'missing-story-arc-books.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogTitle,
         MatDialogContent,

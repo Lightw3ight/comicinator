@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -14,6 +14,7 @@ import { TeamsStore } from '../../core/store/teams/teams.store';
     templateUrl: 'team-list-item.component.html',
     styleUrl: 'team-list-item.component.scss',
     imports: [MatIcon, MatIconButton, ThumbActionsComponent],
+    changeDetection: ChangeDetectionStrategy.Eager,
     host: {
         '[style.backgroundImage]': 'imageCssUrl()',
     },

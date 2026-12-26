@@ -1,4 +1,4 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -18,6 +18,7 @@ import { StoryArcFormComponent } from './story-arc-form/story-arc-form.component
     selector: 'cbx-story-arcs',
     templateUrl: 'story-arcs.component.html',
     styleUrl: 'story-arcs.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         PageHeaderComponent,
         MatIcon,

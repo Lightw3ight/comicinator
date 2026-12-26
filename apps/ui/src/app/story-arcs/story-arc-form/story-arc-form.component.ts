@@ -1,11 +1,12 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import {
-    Component,
-    computed,
-    inject,
-    OnDestroy,
-    OnInit,
-    signal,
+  Component,
+  computed,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
     NonNullableFormBuilder,
@@ -46,6 +47,7 @@ import {
     selector: 'cbx-story-arc-form',
     templateUrl: 'story-arc-form.component.html',
     styleUrl: 'story-arc-form.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogTitle,
         MatDialogContent,

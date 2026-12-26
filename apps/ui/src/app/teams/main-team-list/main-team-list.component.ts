@@ -1,10 +1,11 @@
 import {
-    Component,
-    effect,
-    inject,
-    input,
-    signal,
-    untracked,
+  Component,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { toObservable } from '@angular/core/rxjs-interop';
@@ -19,6 +20,7 @@ import { TeamListItemComponent } from '../team-list-item/team-list-item.componen
     selector: 'cbx-main-team-list',
     templateUrl: 'main-team-list.component.html',
     styleUrl: 'main-team-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         StreamingThumbListComponent,
         ThumbListItemTemplateDirective,

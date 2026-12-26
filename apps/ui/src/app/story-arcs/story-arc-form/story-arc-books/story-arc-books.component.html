@@ -33,7 +33,7 @@
     <mat-form-field subscriptSizing="dynamic">
         <mat-label>Issue</mat-label>
         <mat-select
-            [value]="selectedIssue()?.id"
+            [value]="$safeNavigationMigration(selectedIssue()?.id)"
             [disabled]="selectedVolume() == null"
             (selectionChange)="setIssue($event.value)"
         >

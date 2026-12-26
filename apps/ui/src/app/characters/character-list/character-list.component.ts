@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { Character } from '../../core/models/character.interface';
 import { CharacterListItemComponent } from '../character-list-item/character-list-item.component';
 import { VirtualThumbListComponent } from '../../shared/virtual-thumb-list/virtual-thumb-list.component';
@@ -9,6 +9,7 @@ import { RouterLink } from '@angular/router';
     selector: 'cbx-character-list',
     templateUrl: 'character-list.component.html',
     styleUrl: 'character-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CharacterListItemComponent,
         VirtualThumbListComponent,

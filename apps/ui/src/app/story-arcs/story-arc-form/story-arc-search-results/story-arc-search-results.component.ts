@@ -1,5 +1,5 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
-import { Component, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, effect, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import {
     MAT_DIALOG_DATA,
@@ -21,6 +21,7 @@ import {
     selector: 'cbx-story-arc-search-results',
     templateUrl: 'story-arc-search-results.component.html',
     styleUrl: 'story-arc-search-results.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogActions,
         MatDialogClose,

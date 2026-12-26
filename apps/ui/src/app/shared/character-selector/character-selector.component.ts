@@ -1,12 +1,13 @@
 import {
-    Component,
-    computed,
-    effect,
-    inject,
-    model,
-    OnInit,
-    signal,
-    untracked,
+  Component,
+  computed,
+  effect,
+  inject,
+  model,
+  OnInit,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -26,6 +27,7 @@ import { CharacterSelectorItemComponent } from './character-selector-item/charac
     selector: 'cbx-character-selector',
     templateUrl: 'character-selector.component.html',
     styleUrl: 'character-selector.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CharacterSelectorItemComponent,
         MatInputModule,

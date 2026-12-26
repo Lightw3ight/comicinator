@@ -2,14 +2,15 @@ import { DataSource, isDataSource } from '@angular/cdk/collections';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 
 import {
-    Component,
-    computed,
-    contentChild,
-    effect,
-    input,
-    output,
-    signal,
-    untracked,
+  Component,
+  computed,
+  contentChild,
+  effect,
+  input,
+  output,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { generateUUID } from '../generate-uuid';
 import { observeSize } from '../observers/observe-size';
@@ -22,6 +23,7 @@ const SCROLL_BAR_WIDTH = 20;
     selector: 'cbx-streaming-thumb-list',
     templateUrl: 'streaming-thumb-list.component.html',
     styleUrl: 'streaming-thumb-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ScrollingModule, ThumbListRowComponent],
 })
 export class StreamingThumbListComponent {

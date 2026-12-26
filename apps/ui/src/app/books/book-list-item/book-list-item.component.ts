@@ -1,10 +1,11 @@
 import {
-    booleanAttribute,
-    Component,
-    computed,
-    inject,
-    input,
-    Signal,
+  booleanAttribute,
+  Component,
+  computed,
+  inject,
+  input,
+  Signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -22,6 +23,7 @@ import { UserBookState } from '../../core/models/user-book-state.interface';
     templateUrl: 'book-list-item.component.html',
     styleUrl: 'book-list-item.component.scss',
     imports: [MatIcon, MatIconButton, ThumbActionsComponent],
+    changeDetection: ChangeDetectionStrategy.Eager,
     host: {
         '[class.book-item--dim-read]':
             'dimReadBooks() && bookState()?.complete',

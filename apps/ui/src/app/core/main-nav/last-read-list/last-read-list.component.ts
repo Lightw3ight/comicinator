@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
@@ -12,6 +12,7 @@ import { NavListComponent } from '../nav-list/nav-list.component';
     selector: 'cbx-last-read-list',
     templateUrl: 'last-read-list.component.html',
     styleUrl: 'last-read-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NavListComponent, NavListItemComponent, MatIcon, MatIconButton],
 })
 export class LastReadListComponent {

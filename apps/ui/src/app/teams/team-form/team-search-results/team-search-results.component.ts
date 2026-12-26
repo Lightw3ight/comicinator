@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, effect, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComicVineService } from '../../../core/api/comic-vine/comic-vine-api.service';
 
 import {
@@ -23,6 +23,7 @@ import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
     selector: 'cbx-team-search-results',
     templateUrl: 'team-search-results.component.html',
     styleUrl: 'team-search-results.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogActions,
         MatDialogClose,

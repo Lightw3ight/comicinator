@@ -1,12 +1,13 @@
 import {
-    Component,
-    computed,
-    effect,
-    inject,
-    input,
-    numberAttribute,
-    signal,
-    untracked,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  numberAttribute,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -28,6 +29,7 @@ import { TeamDetailsStore } from './store/team-details.store';
     templateUrl: 'team.component.html',
     styleUrl: 'team.component.scss',
     providers: [TeamDetailsStore],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         BookListComponent,
         CharacterListComponent,

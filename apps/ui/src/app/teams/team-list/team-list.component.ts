@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ThumbListItemTemplateDirective } from '../../shared/virtual-thumb-list/thumb-list-item-template.directive';
 import { VirtualThumbListComponent } from '../../shared/virtual-thumb-list/virtual-thumb-list.component';
@@ -9,6 +9,7 @@ import { Team } from '../../core/models/team.interface';
     selector: 'cbx-team-list',
     templateUrl: 'team-list.component.html',
     styleUrl: 'team-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         TeamListItemComponent,
         VirtualThumbListComponent,

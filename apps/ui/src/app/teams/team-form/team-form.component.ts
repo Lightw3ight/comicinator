@@ -1,10 +1,11 @@
 import {
-    Component,
-    computed,
-    inject,
-    OnDestroy,
-    OnInit,
-    signal,
+  Component,
+  computed,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
     NonNullableFormBuilder,
@@ -48,6 +49,7 @@ import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
     templateUrl: 'team-form.component.html',
     styleUrl: 'team-form.component.scss',
     providers: [provideNativeDateAdapter()],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogTitle,
         MatDialogContent,

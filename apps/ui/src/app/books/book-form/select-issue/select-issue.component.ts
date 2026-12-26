@@ -1,10 +1,11 @@
 import {
-    Component,
-    computed,
-    effect,
-    inject,
-    signal,
-    viewChild,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import {
@@ -29,6 +30,7 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
     selector: 'cbx-select-issue',
     templateUrl: 'select-issue.component.html',
     styleUrl: 'select-issue.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogActions,
         MatDialogClose,

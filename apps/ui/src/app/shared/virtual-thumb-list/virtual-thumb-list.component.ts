@@ -1,12 +1,13 @@
 import {
-    Component,
-    computed,
-    contentChild,
-    effect,
-    input,
-    OnInit,
-    signal,
-    untracked,
+  Component,
+  computed,
+  contentChild,
+  effect,
+  input,
+  OnInit,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { observeSize } from '../observers/observe-size';
 import { ScrollingModule } from '@angular/cdk/scrolling';
@@ -19,6 +20,7 @@ import { generateUUID } from '../generate-uuid';
     selector: 'cbx-virtual-thumb-list',
     templateUrl: 'virtual-thumb-list.component.html',
     styleUrl: 'virtual-thumb-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ScrollingModule, ThumbListRowComponent],
 })
 export class VirtualThumbListComponent {

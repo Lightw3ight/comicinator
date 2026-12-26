@@ -1,14 +1,15 @@
 import {
-    Component,
-    computed,
-    ElementRef,
-    HostListener,
-    inject,
-    OnDestroy,
-    OnInit,
-    Signal,
-    signal,
-    viewChild,
+  Component,
+  computed,
+  ElementRef,
+  HostListener,
+  inject,
+  OnDestroy,
+  OnInit,
+  Signal,
+  signal,
+  viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogClose } from '@angular/material/dialog';
@@ -30,6 +31,7 @@ export const ZOOM_KEY = 'image-viewer-zoom';
     selector: 'cbx-book-viewer',
     templateUrl: 'book-viewer.component.html',
     styleUrl: 'book-viewer.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         PageHeaderComponent,
         MatMenu,

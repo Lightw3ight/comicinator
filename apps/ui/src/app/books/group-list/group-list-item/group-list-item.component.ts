@@ -1,10 +1,11 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { BookGroupStore } from '../../../core/store/book-group/book-group.store';
 import { bookThumbCssSrc } from '../../../shared/book-thumb-path';
 
 @Component({
     selector: 'cbx-group-list-item',
     templateUrl: 'group-list-item.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: 'group-list-item.component.scss',
 })
 export class GroupListItemComponent {

@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import {
     MAT_DIALOG_DATA,
@@ -22,6 +22,7 @@ import { MessagingService } from '../../core/messaging/messaging.service';
     selector: 'cbx-import-progress',
     templateUrl: 'import-progress.component.html',
     styleUrl: 'import-progress.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatDialogTitle,

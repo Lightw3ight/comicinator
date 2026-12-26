@@ -1,9 +1,10 @@
 import {
-    Component,
-    computed,
-    contentChildren,
-    model,
-    Signal,
+  Component,
+  computed,
+  contentChildren,
+  model,
+  Signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { SortDirection } from '../../core/models/sort-direction.type';
 import { SortItemComponent } from './sort-item/sort-item.component';
@@ -16,6 +17,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
     selector: 'cbx-sort-selector',
     templateUrl: 'sort-selector.component.html',
     styleUrl: 'sort-selector.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatIcon,
         MatIconButton,

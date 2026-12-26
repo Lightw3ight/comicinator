@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Location } from '../../core/models/location.interface';
 import { ThumbListItemTemplateDirective } from '../../shared/virtual-thumb-list/thumb-list-item-template.directive';
@@ -9,6 +9,7 @@ import { LocationListItemComponent } from '../location-list-item/location-list-i
     selector: 'cbx-location-list',
     templateUrl: 'location-list.component.html',
     styleUrl: 'location-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         LocationListItemComponent,
         VirtualThumbListComponent,

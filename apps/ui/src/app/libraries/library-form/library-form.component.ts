@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
     FormArray,
     FormControl,
@@ -50,6 +50,7 @@ interface LibraryFilterForm {
     selector: 'cbx-library-form',
     templateUrl: 'library-form.component.html',
     styleUrl: 'library-form.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         ReactiveFormsModule,
         MatDialogTitle,

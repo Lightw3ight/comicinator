@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, Signal } from '@angular/core';
+import { Component, computed, inject, input, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -15,6 +15,7 @@ import { SortSelectorComponent } from '../../shared/sort-selector/sort-selector.
     selector: 'cbx-books-view-bar',
     templateUrl: 'books-view-bar.component.html',
     styleUrl: 'books-view-bar.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatMenuModule,
         MatIcon,

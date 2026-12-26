@@ -1,12 +1,13 @@
 import {
-    Component,
-    computed,
-    effect,
-    inject,
-    input,
-    numberAttribute,
-    signal,
-    untracked,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  numberAttribute,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -29,6 +30,7 @@ import { StoryArcSummaryComponent } from './story-arc-summary/story-arc-summary.
     templateUrl: 'story-arc.component.html',
     styleUrl: 'story-arc.component.scss',
     providers: [StoryArcDetailsStore],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         BookListComponent,
         PageHeaderComponent,

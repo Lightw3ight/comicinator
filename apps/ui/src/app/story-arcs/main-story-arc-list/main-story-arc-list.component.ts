@@ -1,10 +1,11 @@
 import {
-    Component,
-    effect,
-    inject,
-    input,
-    signal,
-    untracked,
+  Component,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { ThumbnailDataSource } from '../../books/thumbnail-data-source';
@@ -18,6 +19,7 @@ import { RouterLink } from '@angular/router';
     selector: 'cbx-main-story-arc-list',
     templateUrl: 'main-story-arc-list.component.html',
     styleUrl: 'main-story-arc-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         StreamingThumbListComponent,
         ThumbListItemTemplateDirective,

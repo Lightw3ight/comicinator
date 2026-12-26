@@ -1,9 +1,10 @@
 import {
-    Component,
-    computed,
-    inject,
-    input,
-    numberAttribute,
+  Component,
+  computed,
+  inject,
+  input,
+  numberAttribute,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
@@ -18,6 +19,7 @@ import { LibraryStore } from '../core/store/library/library.store';
     selector: 'cbx-books',
     templateUrl: 'books.component.html',
     styleUrl: 'books.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MainBookListComponent, BooksViewBarComponent, GroupListComponent],
 })
 export class BooksComponent {

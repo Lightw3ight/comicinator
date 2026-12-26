@@ -1,5 +1,5 @@
 
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
     AbstractControl,
     AsyncValidatorFn,
@@ -32,6 +32,7 @@ import { SettingsStore } from '../core/store/settings/settings.store';
     selector: 'cbx-app-settings',
     templateUrl: 'app-settings.component.html',
     styleUrl: 'app-settings.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     MatButton,
     MatIconButton,

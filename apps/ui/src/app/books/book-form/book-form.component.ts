@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
     NonNullableFormBuilder,
     ReactiveFormsModule,
@@ -50,6 +50,7 @@ import { ProgressTakeoverComponent } from '../../shared/progress-takeover/progre
     selector: 'cbx-book-form',
     templateUrl: 'book-form.component.html',
     styleUrl: 'book-form.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogTitle,
         MatDialogContent,

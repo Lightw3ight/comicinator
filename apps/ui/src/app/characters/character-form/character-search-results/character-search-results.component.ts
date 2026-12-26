@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, effect, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComicVineService } from '../../../core/api/comic-vine/comic-vine-api.service';
 
 import {
@@ -24,6 +24,7 @@ import { MessagingService } from '../../../core/messaging/messaging.service';
     selector: 'cbx-character-search-results',
     templateUrl: 'character-search-results.component.html',
     styleUrl: 'character-search-results.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogActions,
         MatDialogClose,

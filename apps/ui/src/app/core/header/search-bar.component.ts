@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal, untracked } from '@angular/core';
+import { Component, effect, inject, signal, untracked, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,6 +10,7 @@ import { ElectronService } from '../electron.service';
     selector: 'cbx-search-bar',
     templateUrl: 'search-bar.component.html',
     styleUrl: 'search-bar.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, FormsModule],
 })
 export class SearchBarComponent {

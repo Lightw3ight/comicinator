@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { BooksStore } from '../../store/books/books.store';
 import { NavListItemComponent } from '../nav-list/nav-list-item/nav-list-item.component';
 import { NavListComponent } from '../nav-list/nav-list.component';
@@ -9,6 +9,7 @@ import { MatIconButton } from '@angular/material/button';
     selector: 'cbx-radar-list',
     templateUrl: 'radar-list.component.html',
     styleUrl: 'radar-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NavListComponent, NavListItemComponent, MatIcon, MatIconButton],
 })
 export class RadarListComponent {

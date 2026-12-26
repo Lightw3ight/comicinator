@@ -1,11 +1,12 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import {
-    Component,
-    computed,
-    inject,
-    OnDestroy,
-    signal,
-    Signal,
+  Component,
+  computed,
+  inject,
+  OnDestroy,
+  signal,
+  Signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
     NonNullableFormBuilder,
@@ -48,6 +49,7 @@ import { CharacerSearchResultsComponent } from './character-search-results/chara
     templateUrl: 'character-form.component.html',
     styleUrl: 'character-form.component.scss',
     providers: [provideNativeDateAdapter()],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogTitle,
         MatDialogContent,

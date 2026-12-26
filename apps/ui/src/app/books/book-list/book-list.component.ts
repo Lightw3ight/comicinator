@@ -1,9 +1,10 @@
 import {
-    booleanAttribute,
-    Component,
-    inject,
-    input,
-    OnDestroy,
+  booleanAttribute,
+  Component,
+  inject,
+  input,
+  OnDestroy,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Book } from '../../core/models/book.interface';
@@ -17,6 +18,7 @@ import { ElectronService } from '../../core/electron.service';
     selector: 'cbx-book-list',
     templateUrl: 'book-list.component.html',
     styleUrl: 'book-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         BookListItemComponent,
         VirtualThumbListComponent,

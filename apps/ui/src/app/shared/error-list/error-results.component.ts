@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import {
     MAT_DIALOG_DATA,
@@ -13,6 +13,7 @@ import { ErrorResult } from './error-result.interface';
 @Component({
     selector: 'cmx-error-results',
     templateUrl: 'error-results.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatDialogTitle,

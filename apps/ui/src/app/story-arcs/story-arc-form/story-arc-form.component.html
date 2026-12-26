@@ -100,7 +100,7 @@
 
             <mat-tab label="Books">
                 <cbx-story-arc-books
-                    [storyArcId]="storyArc?.id"
+                    [storyArcId]="$safeNavigationMigration(storyArc?.id)"
                     [publisherId]="form.controls.publisherId.value"
                     [(bookIds)]="bookIds"
                     [(essentialBookIds)]="essentialBookIds"

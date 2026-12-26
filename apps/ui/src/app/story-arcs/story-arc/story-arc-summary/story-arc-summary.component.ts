@@ -1,10 +1,11 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { StoryArcBook } from '../../../core/models/story-arc-book.interface';
 import { BooksStore } from '../../../core/store/books/books.store';
 
 @Component({
     selector: 'cbx-story-arc-summary',
     templateUrl: 'story-arc-summary.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: 'story-arc-summary.component.scss',
 })
 export class StoryArcSummaryComponent {

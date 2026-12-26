@@ -1,12 +1,13 @@
 import {
-    Component,
-    computed,
-    effect,
-    input,
-    OnDestroy,
-    output,
-    signal,
-    untracked,
+  Component,
+  computed,
+  effect,
+  input,
+  OnDestroy,
+  output,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -17,6 +18,7 @@ import { generateImageCssSrc } from '../../generate-image-path';
     selector: 'cbx-location-selector-item',
     templateUrl: 'location-selector-item.component.html',
     styleUrl: 'location-selector-item.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatButtonModule, MatIconModule],
 })
 export class LocationSelectorItemComponent {

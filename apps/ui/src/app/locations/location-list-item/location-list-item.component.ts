@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
@@ -14,6 +14,7 @@ import { LocationsStore } from '../../core/store/locations/locations.store';
     templateUrl: 'location-list-item.component.html',
     styleUrl: 'location-list-item.component.scss',
     imports: [MatIcon, MatIconButton, ThumbActionsComponent],
+    changeDetection: ChangeDetectionStrategy.Eager,
     host: {
         '[style.backgroundImage]': 'imageCssUrl()',
     },

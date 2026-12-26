@@ -5,7 +5,7 @@ import {
     moveItemInArray,
 } from '@angular/cdk/drag-drop';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { ElementRef } from '@angular/core';
+import { ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import {
     Component,
     computed,
@@ -39,6 +39,7 @@ import { StoryArcBook } from '../../../core/models/story-arc-book.interface';
     selector: 'cbx-story-arc-books',
     templateUrl: 'story-arc-books.component.html',
     styleUrl: 'story-arc-books.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CdkDropList,
         CdkDrag,

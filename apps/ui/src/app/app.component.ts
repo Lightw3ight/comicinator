@@ -1,4 +1,4 @@
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { MatDialog } from '@angular/material/dialog';
 import { RouterOutlet } from '@angular/router';
@@ -11,6 +11,7 @@ import { ImportBooksComponent } from './import-books/import-books.component';
     selector: 'cbx-app',
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterOutlet, MainNavComponent, SearchBarComponent],
 })
 export class AppComponent {

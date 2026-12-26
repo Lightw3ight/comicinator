@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { Character } from '../../../core/models/character.interface';
@@ -8,6 +8,7 @@ import { generateImageCssSrc } from '../../generate-image-path';
     selector: 'cbx-character-selector-item',
     templateUrl: 'character-selector-item.component.html',
     styleUrl: 'character-selector-item.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatButtonModule, MatIconModule],
 })
 export class CharacterSelectorItemComponent {

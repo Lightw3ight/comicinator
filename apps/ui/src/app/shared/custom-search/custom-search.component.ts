@@ -1,11 +1,12 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import {
-    Component,
-    computed,
-    inject,
-    input,
-    OnInit,
-    signal,
+  Component,
+  computed,
+  inject,
+  input,
+  OnInit,
+  signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
@@ -24,6 +25,7 @@ import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
     selector: 'cbx-custom-search',
     templateUrl: 'custom-search.component.html',
     styleUrl: 'custom-search.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogTitle,
         MatDialogContent,

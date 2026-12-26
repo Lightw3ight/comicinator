@@ -1,11 +1,12 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import {
-    Component,
-    computed,
-    inject,
-    OnDestroy,
-    OnInit,
-    signal,
+  Component,
+  computed,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
     NonNullableFormBuilder,
@@ -45,6 +46,7 @@ import { LocationSearchResultsComponent } from './location-search-results/locati
     templateUrl: 'location-form.component.html',
     styleUrl: 'location-form.component.scss',
     providers: [provideNativeDateAdapter()],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatDialogTitle,
         MatDialogContent,

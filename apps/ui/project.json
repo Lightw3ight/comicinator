@@ -9,6 +9,7 @@
         "build": {
             "executor": "@angular-devkit/build-angular:application",
             "outputs": ["{options.outputPath}"],
+            "defaultConfiguration": "production",
             "options": {
                 "outputPath": "dist/ui",
                 "index": "apps/ui/src/index.html",
@@ -37,12 +38,12 @@
                     "extractLicenses": false,
                     "sourceMap": true
                 }
-            },
-            "defaultConfiguration": "production"
+            }
         },
         "serve": {
             "continuous": true,
             "executor": "@angular-devkit/build-angular:dev-server",
+            "defaultConfiguration": "development",
             "configurations": {
                 "production": {
                     "buildTarget": "comicinator-ui:build:production"
@@ -51,7 +52,9 @@
                     "buildTarget": "comicinator-ui:build:development"
                 }
             },
-            "defaultConfiguration": "development"
+            "readyWhen": {
+                "signal": true
+            }
         },
         "extract-i18n": {
             "executor": "@angular-devkit/build-angular:extract-i18n",
@@ -60,11 +63,25 @@
             }
         },
         "lint": {
-            "executor": "@nx/eslint:lint"
+            "inputs": [
+                "default",
+                "^default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs",
+                "{workspaceRoot}/tools/eslint-rules/**/*",
+                {
+                    "externalDependencies": ["eslint"]
+                }
+            ]
         },
         "serve-static": {
             "continuous": true,
             "executor": "@nx/web:file-server",
+            "readyWhen": {
+                "signal": true
+            },
+            "dependsOn": ["build"],
             "options": {
                 "buildTarget": "comicinator-ui:build",
                 "staticFilePath": "dist/apps/ui/browser",

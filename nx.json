@@ -22,15 +22,6 @@
             "dependsOn": ["^build"],
             "inputs": ["production", "^production"]
         },
-        "@nx/eslint:lint": {
-            "cache": true,
-            "inputs": [
-                "default",
-                "{workspaceRoot}/.eslintrc.json",
-                "{workspaceRoot}/.eslintignore",
-                "{workspaceRoot}/eslint.config.mjs"
-            ]
-        },
         "@nx/js:tsc": {
             "cache": true,
             "dependsOn": ["^build"],
@@ -61,12 +52,6 @@
         },
         "@schematics/angular:service": {
             "type": "service"
-        },
-        "@nx/angular:scam": {
-            "type": "component"
-        },
-        "@nx/angular:scam-directive": {
-            "type": "directive"
         },
         "@nx/angular:guard": {
             "typeSeparator": "."
@@ -111,6 +96,18 @@
             "options": {
                 "targetName": "test"
             }
+        },
+        {
+            "plugin": "@nx/eslint/plugin",
+            "options": {
+                "cwd": "workspaceRoot",
+                "targetName": "lint"
+            },
+            "include": ["apps/ui/**/*"]
         }
-    ]
+    ],
+    "analytics": true,
+    "affected": {
+        "legacy": true
+    }
 }

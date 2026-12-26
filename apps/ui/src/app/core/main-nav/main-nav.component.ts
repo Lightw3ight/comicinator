@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
@@ -19,6 +19,7 @@ import { NavListComponent } from './nav-list/nav-list.component';
     selector: 'cbx-main-nav',
     templateUrl: 'main-nav.component.html',
     styleUrl: 'main-nav.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatIconModule,

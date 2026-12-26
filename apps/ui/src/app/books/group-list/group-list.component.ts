@@ -1,11 +1,12 @@
 import {
-    Component,
-    effect,
-    inject,
-    input,
-    OnDestroy,
-    signal,
-    untracked,
+  Component,
+  effect,
+  inject,
+  input,
+  OnDestroy,
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -22,6 +23,7 @@ import { ThumbListItemTemplateDirective } from '../../shared/virtual-thumb-list/
     selector: 'cbx-group-list',
     templateUrl: 'group-list.component.html',
     styleUrl: 'group-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     GroupListItemComponent,
     StreamingThumbListComponent,
